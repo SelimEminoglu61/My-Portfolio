@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import "./styleFooter.css";
 
 const socialLinks = [
@@ -12,41 +11,12 @@ const professionalLinks = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/selim-eminoglu/", icon: "linkedin_small.webp" },
 ];
 
+const groups = [
+  { title: "Social Media", id: "footer-social-title", links: socialLinks },
+  { title: "Professional", id: "footer-professional-title", links: professionalLinks },
+];
+
 function Footer() {
-  const [myNumber, setMyNumber] = useState("");
-
-  useEffect(() => {
-    const request = new AbortController();
-
-    async function fetchNumber() {
-      try {
-        const response = await fetch("https://my-portfolio-fggu.onrender.com/api/contact", {
-          signal: request.signal,
-        });
-        if (!response.ok) return;
-
-        const number = (await response.text()).trim().replace(/[+"\s-]/g, "");
-        if (/^[1-9]\d{6,14}$/.test(number)) setMyNumber(number);
-      } catch {
-        // Keep the other links available when the WhatsApp number cannot be loaded.
-      }
-    }
-
-    fetchNumber();
-    return () => request.abort();
-  }, []);
-
-  const groups = [
-    { title: "Social Media", id: "footer-social-title", links: socialLinks },
-    {
-      title: "Professional",
-      id: "footer-professional-title",
-      links: myNumber
-        ? [...professionalLinks, { label: "WhatsApp", url: `https://wa.me/${myNumber}`, icon: "whatsapp_small.webp" }]
-        : professionalLinks,
-    },
-  ];
-
   return (
     <footer className="footerDiv">
       <div className="footer-content">

@@ -17,7 +17,7 @@ Frontend geliştirici olarak projelerimi, deneyimimi ve yaratıcı çalışmalar
 
 - **NetMate** ana projem olarak sabit bir kartta gösteriliyor. Açık GitHub depoları yıldız, fork ve açık issue bilgileriyle listeleniyor. GitHub’a erişim kesildiğinde proje listesi yeniden deneme sunuyor ve NetMate kartı görünür kalıyor.
 - **Hakkımda ve Deneyim** sayfaları ortak profil stillerini kullanıyor. CV her iki sayfadan PDF olarak açılıyor.
-- **Thunderman** fragmanı ziyaretçi oynatmayı seçtiğinde Google Drive’dan yükleniyor. Kitap talebi bana e-posta olarak geliyor. Kitabı okura kendim gönderiyorum.
+- **Thunderman** fragmanı ziyaretçi oynatmayı seçtiğinde Google Drive’dan yükleniyor. İngilizce kitap isteği formundan gelen talepler bana e-posta olarak ulaşıyor. Kitabı okura kendim gönderiyorum.
 - **İletişim** formunda ad, soyad, Gmail adresi ve en fazla 1.500 karakterlik mesaj doğrulanıyor. Mesaj, ziyaretçi kendi gelen kutusundaki bağlantıyı kullanarak onay verdikten sonra bana iletiliyor.
 - **Gezinme** aktif sayfayı işaretliyor. Mobil menü klavyeyle kullanılabiliyor. Footer, sosyal ve profesyonel bağlantıları ekran genişliğine göre yerleştiriyor.
 
@@ -28,7 +28,7 @@ Frontend geliştirici olarak projelerimi, deneyimimi ve yaratıcı çalışmalar
 | [`my-portfolio/src`](my-portfolio/src) | React, React Router, Vite ve CSS ile arayüz. Formik ve Yup ile iletişim formu |
 | [`my-portfolio/api`](my-portfolio/api) | Vercel fonksiyonları. `POST /api/contact-message` doğrulama ve mesaj gönderimini, `POST /api/thunderman-request` kitap isteklerini işliyor |
 | [`my-portfolio/server`](my-portfolio/server) | Nodemailer ile Gmail SMTP ve Upstash Redis bağlantısı |
-| [`backend`](backend) | Render üzerinde Node.js, Express ve Octokit. `GET /api/myprojects` açık GitHub depolarını beş dakika önbelleğe alıyor. `GET /api/contact` footer için yapılandırılmış WhatsApp numarasını döndürüyor |
+| [`backend`](backend) | Render üzerinde Node.js, Express ve Octokit. `GET /api/myprojects` açık GitHub depolarını beş dakika önbelleğe alıyor |
 | [`my-portfolio/public`](my-portfolio/public) | CV, portre, proje görselleri ve Thunderman fragman kapağı |
 
 ### İletişim mesajının akışı
@@ -67,7 +67,6 @@ Site varsayılan olarak [localhost:5173](http://localhost:5173) adresinde açıl
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Vercel projesi veya yerelde `my-portfolio/.env.local` | İletişim doğrulaması için Upstash HTTPS adresi ve yazma yetkili token |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Vercel Marketplace entegrasyonu | Entegrasyonun otomatik oluşturduğu Redis değişkenleri. Proje iki değişken çiftinden birini kullanır |
 | `VITE_THUNDERMAN_DRIVE_URL` | İsteğe bağlı Vercel değişkeni veya `my-portfolio/.env.local` | Fragman değiştiğinde herkese açık Google Drive paylaşım bağlantısı |
-| `MY_NUMBER` | Render veya yerelde `backend/.env` | Footer’da herkese açık olacak ülke kodlu WhatsApp numarası |
 
 Yerel Vite yapılandırması, mevcut `backend/.env` dosyasında tanımlı SMTP ayarlarını da okuyabilir. Gerçek e-posta göndermeden geliştirmek için aşağıdaki testleri kullan. Gizli değerleri sunucu ortam değişkenlerinde sakla ve `VITE_` ön ekini yalnızca tarayıcıda yayımlanabilen değerler için kullan.
 
@@ -86,7 +85,7 @@ npm run build
 ## Yayın
 
 1. **Vercel** projesinin kök dizinini `my-portfolio`, çerçeveyi **Vite**, build komutunu `npm run build`, çıktı dizinini `dist` olarak ayarla. SMTP ve Redis değerlerini **Preview** ve **Production** ortamlarında tanımla. Önizleme e-postaları dağıtımın kendi adresini kullanır. Bunun için Vercel sistem değişkenleri `VERCEL_ENV` ve `VERCEL_URL` erişilebilir olmalı.
-2. **Render** servisini `backend` dizininden `npm ci` ile kur ve `npm start` ile başlat. WhatsApp bağlantısını göstermek için `MY_NUMBER` değerini tanımla. Express, Render’ın sağladığı `PORT` değerini kullanır.
+2. **Render** servisini `backend` dizininden `npm ci` ile kur ve `npm start` ile başlat. Express, Render’ın sağladığı `PORT` değerini kullanır.
 3. **Google Drive** fragman paylaşımını **Bağlantıya sahip herkes → Görüntüleyici** olarak ayarla.
 4. **Dağıtım kontrolü** için mobil menüyü, footer’ı, GitHub proje listesini, CV’yi ve fragmanı aç. Ayrı denemelerle Thunderman isteğini ve Gmail onaylı iletişim mesajını gönder. Alıcıya teslimi ve yanıt adresini kontrol et.
 

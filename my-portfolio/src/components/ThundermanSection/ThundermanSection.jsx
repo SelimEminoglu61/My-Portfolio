@@ -11,7 +11,7 @@ function ThundermanTrailer() {
   const [showPlayer, setShowPlayer] = useState(false);
 
   return (
-    <div>
+    <div lang="tr">
       {showPlayer ? (
         <iframe
           className="thunderman-trailer"
@@ -60,7 +60,7 @@ function ThundermanSection() {
   }
 
   return (
-    <section className="container thunderman-section" lang="tr" aria-labelledby="thunderman-heading">
+    <section className="container thunderman-section" aria-labelledby="thunderman-heading">
       <div className="thunderman-panel">
         <div className="midTitleDiv">
           <h3 id="thunderman-heading">Thunderman</h3>
@@ -70,10 +70,10 @@ function ThundermanSection() {
           <ThundermanTrailer />
 
           <form className="thunderman-request" onSubmit={sendRequest} aria-labelledby="thunderman-request-heading">
-            <h4 id="thunderman-request-heading">Kitabı iste</h4>
-            <p>Thunderman romanını okumak istersen e-posta adresini bırak. Kitabı sana e-postayla göndereceğim.</p>
+            <h4 id="thunderman-request-heading">Request the book</h4>
+            <p>Want to read Thunderman? Leave your email address and I’ll send you a copy.</p>
 
-            <label htmlFor="thunderman-email">E-posta adresin</label>
+            <label htmlFor="thunderman-email">Email address</label>
             <input
               id="thunderman-email"
               type="email"
@@ -86,7 +86,7 @@ function ThundermanSection() {
               disabled={status === "sending"}
             />
 
-            <label htmlFor="thunderman-message">Mesajın <span>(isteğe bağlı)</span></label>
+            <label htmlFor="thunderman-message">Message <span>(optional)</span></label>
             <textarea
               id="thunderman-message"
               name="message"
@@ -98,12 +98,12 @@ function ThundermanSection() {
             />
 
             <button type="submit" disabled={status === "sending"}>
-              {status === "sending" ? "Gönderiliyor…" : "İsteği gönder"}
+              {status === "sending" ? "Sending…" : "Send request"}
             </button>
 
-            {status === "sent" && <p role="status">Kitap isteğin gönderildi.</p>}
+            {status === "sent" && <p role="status">Your book request has been sent.</p>}
             {status === "error" && (
-              <p role="alert">İsteğin gönderilemedi. Yazdıkların duruyor. Lütfen tekrar dene.</p>
+              <p role="alert">We couldn’t send your request. Your details are still here. Please try again.</p>
             )}
           </form>
         </div>
