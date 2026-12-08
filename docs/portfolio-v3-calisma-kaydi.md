@@ -12,7 +12,7 @@
 
 | Aşama | İş | Tamamlanma ölçütü |
 | --- | --- | --- |
-| 1. Güvenlik ve iletişim | Parolanın iptalini, Render ortam değişkenlerini ve çalışan dağıtımın loglarını doğrula. Form ve proje servisi bulgularını gider. | Eski parolanın iptal durumu kayıtlı, üretim formundan gönderim ve gelen kutusuna teslim doğrulanmış, proje servisi yalnız seçilen açık verileri sunuyor. |
+| 1. Güvenlik ve iletişim | Parolanın iptalini, Vercel ortam değişkenlerini ve çalışan dağıtımın loglarını doğrula. Form ve proje servisi bulgularını gider. | Eski parolanın iptal durumu kayıtlı, üretim formundan gönderim ve gelen kutusuna teslim doğrulanmış, proje servisi yalnız seçilen açık verileri sunuyor. |
 | 2. Profesyonel içerik | Ana sayfada NetMate’i öne çıkar. Selim’in katkılarını, teknik kararlarını ve güncel yetkinliklerini doğrulanmış örneklerle anlat. | Ana sayfadan NetMate’e ve iletişim/özgeçmiş seçeneklerine kolayca erişiliyor. Proje anlatımı ve katkılar Selim’le gözden geçirilmiş. |
 | 3. Yaratıcı çalışmalar | ThunderMan’e özel bir bölüm oluştur. Haritanın İzinde’yi yaratıcı çalışma olarak sun. | İki çalışmanın açıklamaları ve kullanıma hazır görselleri Selim’le gözden geçirilmiş. |
 | 4. Yayın öncesi inceleme | Mobil düzen, klavye kullanımı, performans, bağlantılar ve iletişim akışını kontrol et. | Sonuçlar ve LinkedIn taslağında kullanılabilecek doğrulanmış geliştirme notları kayda alınmış. |
@@ -21,7 +21,7 @@ Bu tablo ilk görüşmedeki planı kaydeder. Güncel yayın kapsamı ve sıralam
 
 ### İlk teknik bulgular
 
-- İletişim formunun kaynak kodu ve depodaki derlenmiş dosya Render’a istek gönderiyor. Canlı dağıtımın sürümü, eski parolanın iptali ve e-posta teslimi henüz doğrulanmadı. Tanılama için Render servisinin ortam değişkenlerini, son dağıtımını ve hata loglarını kontrol et.
+- İlk incelemede iletişim formu Render’a istek gönderiyordu. İletişim revizyonuyla e-posta akışı Vercel’e taşındı. Eski parolanın iptalini Selim bildirdi. Yeni akışta e-posta teslimi, Vercel ortam değişkenleri ve canlı işlev günlükleri üzerinden doğrulanacak.
 - Form, başarısız gönderimden sonra da temizleniyor. Başarısız gönderimde taslağı koru ve hata mesajıyla yeniden denemeye izin ver.
 - Express, başlangıçta kimlik doğrulamalı bir GitHub isteğini bekliyor. Bu istek başarısız olursa posta rotası da hazır hâle gelemez. Proje rotası GitHub yanıtını filtrelemeden gönderiyor. GitHub anahtarının kapsamına göre özel depo bilgileri de yanıta girebilir. Üretimde hangi verilerin döndüğü doğrulanmayı bekliyor.
 - Proje listesi API hatasını `Error` nesnesi olarak saklıyor ve doğrudan React çıktısına ekliyor. İstek başarısız olduğunda okunur bir hata mesajı veya boş durum göster.
@@ -82,13 +82,36 @@ NetMate’i ana sayfada öne çıkarmak için iki seçenek var. Seçili projeler
 - Thunderman fragmanı Selim’in paylaştığı Google Drive videosundan oynatılıyor. Kapak görünür ve Drive önizlemesi ziyaretçi fragmanı açınca yüklenir. Paylaşım bağlantısında erişim anahtarı bulunuyorsa korunur.
 - Drive bağlantısı dönüştürme, erişim anahtarı ve geçersiz bağlantı testleri geçti. Hakkımda metni, CV bağlantısı ve Drive kapak düğmesi Chrome’da yerel olarak kontrol edildi. Paylaşılan `1010.mp4` Google Drive önizlemesinde oynatıldı. Yaklaşık 78 MB’lık repo kopyası yayından çıkarıldı.
 - 8 Aralık 2026 yayın kontrolünde GitHub `main` dalı `831d756` commit’indeydi ve canlı Vercel ana sayfasında Thunderman bölümü görünmüyordu. Drive, bağlantıya sahip herkesin erişebildiğini gösterdi ve paylaşım sayfasında fragman oynadı. Yerel lint ve üretim derlemesi geçti. Derlemede kapakla Drive bağlantısı doğrulandı. GitHub gönderimi ve Vercel dağıtımı bekleniyor.
+- Portfolio V3 değişiklikleri `d8482eb` commit’ine alındı. Selim, Vercel’deki güncel sitede Thunderman fragmanının oynadığını doğruladı.
+
+### Deneyim sayfası
+
+- Turkcell bootcamp’i ve üç staj, mevcut tarihleri, kurum bağlantıları ve özgün logolarıyla ters kronolojik bir zaman çizelgesinde toplandı. Açıklamalar, her rolde yapılan işleri ilk bakışta okunur kılmak için kısaltıldı ve teknik çalışma alanları kartlara eklendi.
+- NetMate kartlarının lacivert ve turkuaz renkleri kullanıldı. Dar ekranlarda tarih kartın üstüne geçiyor. Sayfanın başına mevcut Türkçe CV’ye doğrudan bağlantı eklendi.
+- Lint ve üretim derlemesi geçti. React çıktısında dört kayıt, sekiz tarih, dört logo ve kurum bağlantısı doğrulandı. Yerel Vite sunucusu deneyim sayfasına ve CV PDF’sine 200 döndü. Tarayıcıdan yerel sunucuya erişim zaman aşımına uğradığı için görsel önizleme bekliyor.
+- Selim yeni Deneyim görünümünü beğendi ve Hakkımda sayfasında aynı görsel dili istedi.
+
+### Hakkımda ve Deneyim sayfalarının tasarım uyumu
+
+- Her iki sayfa ortak yazı tipini, genişliği, lacivert kartları, turkuaz başlık vurgusunu ve CV bağlantısının düğme stilini kullanıyor. Hakkımda’da özgün portre ve biyografi bir kartta, eğitim kayıtları iki kartta, mevcut sekiz beceri kendi ikonlarıyla uyarlanabilir bir ızgarada yer alıyor.
+- Lint ve üretim derlemesi geçti. Derlemede iki sayfanın aynı profil stillerini yüklediği doğrulandı. Her iki rota, portre ve CV PDF’si yerel üretim önizlemesinde 200 döndü. Selim’in Hakkımda sayfası için görsel değerlendirmesi bekleniyor.
+
+### İletişim ve Gmail doğrulaması
+
+- İletişim sayfası profil stillerini kullanıyor. Form dar ekranlarda tek sütuna geçiyor. Sayfa kısa olduğunda footer görünümün altına yerleşiyor, içerik uzadığında formdan sonra geliyor. LinkedIn, GitHub ve footer’daki mevcut bağlantılar korunuyor.
+- Ad, soyad ve mesaj zorunlu. 1.500 karakter mesaj sınırı ve `@gmail.com` adres biçimi istemcide ve sunucuda denetleniyor. Form gönderimi başarısız olursa girilen metinler korunuyor. Sonuçlar form içinde gösteriliyor.
+- Vercel `/api/contact-message` fonksiyonu önce ziyaretçiye e-posta gönderiyor. Bağlantı, ziyaretçi sitede onayı verdiğinde tek sefer kullanılabiliyor. Bekleyen mesaj Redis’te 15 dakika saklanıyor. Doğrulama istekleri Gmail posta kutusu, istemci IP’si ve günlük toplam üzerinden sınırlandırılıyor. Selim’e gelen iletide yanıt adresi doğrulanan Gmail hesabı olarak ayarlanıyor.
+- Render’ın eski doğrudan e-posta gönderim yolu kaldırıldı. GitHub proje listesi ve WhatsApp numarası Render’da kalıyor. İletişim ve Thunderman, SMTP ayarlarını ortak kullanıyor.
+- Yerel HTTP testlerinde yanlış Gmail adresi, boş alanlar, süresi dolmuş bağlantı, eşzamanlı onay, gönderim sınırı ve SMTP hatası denendi. Testlerde örnek posta ve Redis yanıtları kullanıldı. Vercel’de gerçek Gmail ve Redis üzerinden teslim, yayın sırasında doğrulanacak.
 
 ## Selim’in yayın kontrol listesi
 
+Thunderman fragmanının canlı oynatma kontrolü tamamlandı. Profil sayfaları için masaüstü ve mobil önizlemede `/about` ve `/experience` sayfalarını ve iki CV bağlantısını kontrol et. Ardından yeni commit’i GitHub’a gönderip canlı dağıtımda aynı kontrolleri tekrarla.
+
 1. Drive’daki fragmanın paylaşımını **Bağlantıya sahip herkes → Görüntüleyici** olarak koru. Portföy fragman videosunu Drive’dan, kapağı GitHub’a giren `fragman-kapagi.jpg` dosyasından alır.
-2. GitHub’a gönderimde `my-portfolio/api/thunderman-request.js`, frontend `package-lock.json`, `my-portfolio/vercel.json`, CV, NetMate görseli, Thunderman kapağı ve `backend/services/github-projects.js` dahil olsun. Kök dizindeki boş `package-lock.json` ve `.env` dosyalarını commit dışında tut.
-3. Vercel’de portföy projesinin kök dizinini `my-portfolio`, framework ayarını `Vite`, build komutunu `npm run build`, çıktı dizinini `dist` olarak kontrol et. **Preview** ve **Production** için `EMAIL_USER` ve `EMAIL_PASS` tanımla. `EMAIL_PASS` gönderen Gmail hesabının uygulama parolası olmalı. Yeni dağıtım al. Thunderman varsayılan olarak paylaşılan Drive bağlantısını kullanır.
-4. Proje listesi için Render’ın `backend` dizinindeki yeni kodu dağıttığını kontrol et. Canlı `/api/myprojects` yanıtında açık depoları ve NetMate istatistiklerini gör. GitHub proje listesi için token gerekmez.
+2. GitHub’a gönderimde `my-portfolio/api`, `my-portfolio/server`, frontend ve backend `package-lock.json` dosyaları, ortak profil stilleri, `my-portfolio/vercel.json`, CV, NetMate görseli, Thunderman kapağı ve `backend/services/github-projects.js` dahil olsun. Kök dizindeki boş `package-lock.json` ve `.env` dosyalarını commit dışında tut.
+3. Vercel’de portföy projesinin kök dizinini `my-portfolio`, framework ayarını `Vite`, build komutunu `npm run build`, çıktı dizinini `dist` olarak kontrol et. **Preview** ve **Production** için `EMAIL_USER` ve `EMAIL_PASS` tanımlı olmalı. `EMAIL_PASS` gönderen Gmail hesabının uygulama parolası olmalı. Upstash Redis’i projeye bağla ve `KV_REST_API_URL` / `KV_REST_API_TOKEN` ya da `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` çiftinin iki ortamda da tanımlı olduğunu kontrol et. Ardından yeni dağıtım al. Thunderman varsayılan olarak paylaşılan Drive bağlantısını kullanır.
+4. Yeni Vercel sürümünü yayımladıktan sonra Render’ın `backend` dizinindeki yeni kodu dağıttığını kontrol et. Canlı `/api/myprojects` yanıtında açık depoları ve NetMate istatistiklerini gör. Eski doğrudan mail gönderim yolu yeni Render sürümüyle kapanır.
 5. Vercel önizlemesinde `/about`, `/experience` ve `/contact` adreslerini doğrudan açıp yenile. Ana sayfada NetMate sırasını, CV PDF’sini, fragmanı ve mobil menüyü kontrol et. Kendi test e-postanla Thunderman isteği gönderip gelen kutusuna ulaşmasını ve **Yanıtla** adresini doğrula.
-6. Mevcut İletişim formu Render’daki eski e-posta akışını kullanıyor. Thunderman testinden ayrı bir gönderimle teslimi kontrol et. İletişim formunun canlı teslimi hâlâ doğrulanmayı bekliyor.
+6. İletişim formunu kendi Gmail adresinle gönder. Doğrulama e-postası geldiğinde bağlantıyı aç, onay ver ve mesajın sana ulaştığını ve **Yanıtla** adresinin doğru olduğunu kontrol et. Aynı bağlantıyı tekrar açıp ikinci bir e-posta iletilmediğini doğrula. Mobil ve kısa masaüstü görünümünde footer’ı kontrol et.
 7. Önizleme kontrolleri tamamlandığında üretim dalına birleştir. Aynı kontrolleri canlı portföy adresinde tekrarla.

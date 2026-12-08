@@ -28,6 +28,6 @@ Selim Eminoğlu’nun kişisel yazılımcı portföyünü, güncel teknik yetkin
 
 ## Açık teknik işler
 
-- E-posta teslimi ayrı bir iş. Yerel düzenlemeleri üretim SMTP ayarlarından bağımsız doğrula. Mevcut iletişim bölümünü ve profesyonel iletişim bağlantılarını koru.
-- Selim eski uygulama parolasını iptal ettiğini ve yeni parolayı Vercel’e tanımladığını bildirdi. İletişim formunun kaynak kodu Render’a istek gönderiyor. E-posta işi açıldığında çalışan servis, dağıtım ve teslim akışını birlikte doğrula.
+- İletişim ve Thunderman e-postaları, portföyün Vercel fonksiyonlarından gönderilir. İletişim formunda ziyaretçi, mesajını iletmeden önce Gmail adresine gelen bağlantıyı onaylar. Yerel testleri üretim SMTP ve Redis ayarlarından bağımsız doğrula. Profesyonel iletişim bağlantılarını koru.
+- Selim eski uygulama parolasını iptal ettiğini ve yeni parolayı Vercel’e tanımladığını bildirdi. Canlı e-posta teslimini test ederken portföy Vercel projesinin SMTP ve Upstash Redis ayarlarını kontrol et. Render, proje listesi ve WhatsApp numarası için kullanılır.
 - Gizli değerleri çalışma kaydına, komut çıktısına veya paylaşıma taşıma. Geçmişi yeniden yazma ve zorlamalı gönderim için Selim’in açık onayını al.

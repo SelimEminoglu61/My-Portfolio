@@ -1,186 +1,91 @@
 import { useFormik } from "formik";
-import { basicSchema } from "../../schema";
-import { useState } from "react";
-import { toast } from "react-toastify";
-
-import "react-toastify/dist/ReactToastify.css";
+import { contactLimits, contactSchema } from "../../schema/index.js";
+import { postContact } from "./contact-request.js";
 import "./styleForm.css";
 
-function successToast() {
-  toast.success("Başarılı Şekilde Gönderildi", {
-    position: "bottom-right",
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: false,
-    theme: "light",
-  });
-}
-
-function successInfoToast(name, surname) {
-  toast.success(`Gönderilen kişi:${name} ${surname}`, {
-    position: "bottom-right",
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: false,
-    theme: "light",
-  });
-}
-
-function errorToast(error) {
-  toast.error(`${error.message}`, {
-    position: "bottom-right",
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: false,
-    theme: "light",
-  });
-}
-
-async function postMailInfo(url, data) {
-  try {
-    let response = await fetch(url, {
-      method: "POST",
-      mode: "cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
-
-    const jsonData = await response.json();
-    successToast();
-    return jsonData;
-  } catch (error) {
-    errorToast(error);
-    return null;
-  }
-}
+const initialValues = { name: "", surname: "", email: "", message: "" };
 
 function Form() {
-  const [isError, setIsError] = useState(false);
-  const { values, errors, handleChange, handleSubmit } = useFormik({
-    initialValues: {
-      name: "",
-      surname: "",
-      email: "",
-      message: "",
-    },
-    validationSchema: basicSchema,
-    onSubmit: async (values, actions) => {
-      if (Object.keys(errors).length > 0) {
-        setIsError(true);
-        return;
+  const form = useFormik({
+    initialValues,
+    validationSchema: contactSchema,
+    onSubmit: async (values, { setErrors, setStatus }) => {
+      setStatus(undefined);
+      const result = await postContact({ action: "request", ...values });
+      if (result.ok) {
+        setStatus({ email: values.email.trim() });
       } else {
-        setIsError(false);
+        if (result.fields) setErrors(result.fields);
+        setStatus({ error: result.message });
       }
-      try {
-        const response = await postMailInfo(
-          "https://my-portfolio-fggu.onrender.com/",
-          values
-        );
-        console.log("Yanıt:", response);
-
-        if (response?.name && response?.surname) {
-          successInfoToast(response.name, response.surname);
-        }
-      } catch (err) {
-        console.log("Form gönderiminde hata:", err);
-      }
-
-      await new Promise((resolve) => {
-        setTimeout(resolve, 1000);
-      });
-      actions.resetForm();
     },
   });
 
+  function renderField(name, label, {
+    autoComplete, hint, placeholder, type = "text", multiline = false,
+  } = {}) {
+    const id = `contact-${name}`;
+    const error = form.touched[name] && form.errors[name];
+    const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
+    const controlProps = {
+      ...form.getFieldProps(name),
+      id,
+      required: true,
+      maxLength: contactLimits[name],
+      placeholder,
+      readOnly: form.isSubmitting,
+      "aria-invalid": error ? "true" : undefined,
+      "aria-describedby": describedBy || undefined,
+    };
+
+    return (
+      <div className="contact-field">
+        <label htmlFor={id}>{label}</label>
+        {multiline
+          ? <textarea {...controlProps} rows={6} />
+          : <input {...controlProps} type={type} autoComplete={autoComplete} />}
+        {hint && <p className="contact-field-hint" id={`${id}-hint`}>{hint}</p>}
+        {error && <p className="contact-field-error" id={`${id}-error`}>{error}</p>}
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit}>
-      <h3>Send Mail To Me</h3>
-      <div>
-        <label htmlFor="name">Your Name:</label>
-        <input
-          name="name"
-          value={values.name}
-          onChange={handleChange}
-          id="name"
-          className="nameInput"
-          type="text"
-          placeholder="exp:selim"
-        />
-        {isError && errors.name && (
-          <p className="errorText">
-            <img src="/icons/warning.webp" alt="icon" />
-            {errors.name}
-          </p>
-        )}
+    <form className="profile-card contact-form" aria-labelledby="contact-form-title"
+      onSubmit={form.handleSubmit} noValidate>
+      <h3 id="contact-form-title">Send a message</h3>
+      <div className="contact-name-fields">
+        {renderField("name", "First name", { autoComplete: "given-name" })}
+        {renderField("surname", "Last name", { autoComplete: "family-name" })}
       </div>
-      <div>
-        <label htmlFor="surname">Your Surname:</label>
-        <input
-          name="surname"
-          value={values.surname}
-          onChange={handleChange}
-          id="surname"
-          className="nameInput"
-          type="text"
-          placeholder="exp:eminoğlu"
-        />
-        {isError && errors.surname && (
-          <p className="errorText">
-            <img src="/icons/warning.webp" alt="icon" />
-            {errors.surname}
-          </p>
-        )}
+      {renderField("email", "Gmail address", {
+        type: "email",
+        autoComplete: "email",
+        placeholder: "you@gmail.com",
+        hint: "A confirmation link will be sent to this address.",
+      })}
+      {renderField("message", "Message", {
+        multiline: true,
+        hint: `${form.values.message.length.toLocaleString("en-US")} / 1,500 characters`,
+      })}
+
+      <div className="contact-form-actions">
+        <button className="profile-cv contact-submit" type="submit" disabled={form.isSubmitting}>
+          {form.isSubmitting ? "Sending link…" : "Send confirmation link"}
+        </button>
+        <p>Open the link and confirm to deliver your message. The link expires after 15 minutes.</p>
       </div>
-      <div>
-        <label htmlFor="email">Your Email:</label>
-        <input
-          name="email"
-          value={values.email}
-          onChange={handleChange}
-          id="email"
-          className="nameInput"
-          type="email"
-          placeholder="exp:selim@gmail.com"
-        />
-        {isError && errors.email && (
-          <p className="errorText">
-            <img src="/icons/warning.webp" alt="icon" />
-            {errors.email}
-          </p>
-        )}
-      </div>
-      <div className="messageDiv">
-        <label htmlFor="message">Your Message:</label>
-        <textarea
-          id="message"
-          value={values.message}
-          onChange={handleChange}
-          className="nameInput"
-          rows="10"
-          cols={100}
-          required
-          maxLength="1500"
-          placeholder="Limit to 1500 characters"
-          wrap="soft"
-        />
-      </div>
-      {isError && errors.message && (
-        <p className="errorText messageError">
-          <img src="/icons/warning.webp" alt="icon" />
-          {errors.message}
+      {form.status?.email && (
+        <p className="contact-feedback" role="status">
+          Check your inbox or spam folder at <strong>{form.status.email}</strong> for the confirmation link.
         </p>
       )}
-      <input className="submitBtn" value="Send Mail" type="submit" />
+      {form.status?.error && (
+        <p className="contact-feedback contact-feedback-error" role="alert">{form.status.error}</p>
+      )}
+      {form.submitCount > 0 && !form.status && Object.keys(form.errors).length > 0 && (
+        <p className="contact-feedback contact-feedback-error" role="alert">Check the highlighted fields.</p>
+      )}
     </form>
   );
 }

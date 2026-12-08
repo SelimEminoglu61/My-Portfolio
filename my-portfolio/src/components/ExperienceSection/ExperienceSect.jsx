@@ -1,212 +1,104 @@
-import listArrow from "/icons/list-arrow.webp";
-import arvisLogo from "/images/arvis.webp";
-import EterationLogo from "/images/eteration.webp";
+import "../../assets/css/profile-page.css";
 import "./styleExperienceSect.css";
-import "../../assets/css/style.css";
+
+const experiences = [
+  {
+    organization: "Turkcell",
+    website: "https://www.turkcell.com.tr/",
+    logo: "/images/turkcell-logo.webp",
+    role: "Frontend Development Bootcamp",
+    start: { date: "2023-03-06", label: "6 Mar 2023" },
+    end: { date: "2023-09-13", label: "13 Sep 2023" },
+    highlights: [
+      "Translated designs into web interfaces using HTML, CSS, Sass, Bootstrap, and JavaScript.",
+      "Practiced building interfaces with React and its libraries through group exercises.",
+    ],
+    topics: ["UI implementation", "React", "Team practice"],
+  },
+  {
+    organization: "Khenda Teknoloji A.Ş.",
+    website: "https://www.khenda.com/tr",
+    logo: "/images/khenda-logo.webp",
+    role: "Intern",
+    start: { date: "2022-10-03", label: "3 Oct 2022" },
+    end: { date: "2023-01-05", label: "5 Jan 2023" },
+    highlights: [
+      "Labeled and analyzed video footage and contributed to frontend work for video workflows.",
+      "Worked with YOLOv5 and explored model development workflows.",
+      "Tested applications in development and documented findings in reports.",
+    ],
+    topics: ["Video annotation", "YOLOv5", "Application testing"],
+  },
+  {
+    organization: "Arvis Teknoloji A.Ş.",
+    website: "http://www.arvis.com.tr/",
+    logo: "/images/arvis.webp",
+    role: "AI Research & Development Intern",
+    start: { date: "2022-07-25", label: "25 Jul 2022" },
+    end: { date: "2022-09-02", label: "2 Sep 2022" },
+    highlights: [
+      "Reviewed research on voice recognition and voice patterns, and ran model trials.",
+      "Compiled research notes and prepared and delivered a project presentation with the team.",
+    ],
+    topics: ["Voice recognition", "Model testing", "Technical presentations"],
+  },
+  {
+    organization: "Eteration Bilgi Teknolojileri A.Ş.",
+    website: "https://www.eteration.com/tr",
+    logo: "/images/eteration.webp",
+    role: "Research & Development Intern",
+    start: { date: "2022-03-14", label: "14 Mar 2022" },
+    end: { date: "2022-06-29", label: "29 Jun 2022" },
+    highlights: [
+      "Reviewed project research, prepared diagrams, and helped set up the initial software for an autonomous driving project.",
+      "Contributed to the frontend and learned how the project's API components fit together.",
+    ],
+    topics: ["Autonomous driving", "Frontend development", "APIs"],
+  },
+];
 
 function ExperienceSect() {
   return (
-    <div className="container">
-      <div className="experienceDiv" id="experience">
-        <div className="midTitleDiv">
-          <h3>Experiences</h3>
+    <main className="profile-page" id="experience" aria-labelledby="experience-title">
+      <div className="profile-intro">
+        <div>
+          <h2 id="experience-title">Experience</h2>
+          <p>Frontend development training and internships in video analysis, AI research, and autonomous driving.</p>
         </div>
-        <ul className="expList">
-          <li className="normalLi">
-            <div className="listİmg">
-              <img
-                src="/images/turkcell-logo.webp"
-                alt="logo"
-                data-src="/images/turkcell-logo.webp"
-                loading="lazy"
-                aria-label="turkcell"
-              />
-            </div>
-            <div className="listText">
-              <h4>FRONT END DEVELOPER/BOOTCAMP</h4>
-              <h5>
-                <a href="https://www.turkcell.com.tr/" target="_blank" rel="noreferrer">
-                  Turkcell
-                </a>{" "}
-                | 06 March 2023 -13 September 2023
-              </h5>
-              <ul>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Receiving training on HTML5, CSS3, SASS, Bootstrap and
-                  JavaScript.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Reinforcement of the training received through teamwork and
-                  practice.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Carrying out studies based on designs.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Training on React.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Receiving training for libraries that can be used for React.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Reinforcement of training with group work.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Applying the topics learned through practice to problems.
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li className="reverseLi">
-            <div className="listText">
-              <h4>INTERN</h4>
-              <h5>
-                <a href="https://www.khenda.com/tr" target="_blank" rel="noreferrer">
-                  Khenda Teknoloji A.Ş.
-                </a>{" "}
-                | 03 October 2022 -05 January 2023
-              </h5>
-              <ul>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Obtaining information about analyzes on the process.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Labeling and analyzing the video.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Carrying out studies with video processes for front-end.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Working on YOLOv5 for the artificial intelligence model.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Learning development paths for artificial intelligence models.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Testing and preparing reports for developed applications.
-                </li>
-              </ul>
-            </div>
-            <div className="listİmg">
-              <img
-                src="/images/khenda-logo.webp"
-                alt="logo"
-                data-src="/images/khenda-logo.webp"
-                loading="lazy"
-                aria-label="khenda"
-              />
-            </div>
-          </li>
-          <li className="normalLi">
-            <div className="listİmg">
-              <img
-                src={arvisLogo}
-                alt="logo"
-                data-src={arvisLogo}
-                loading="lazy"
-                aria-label="arvis"
-              />
-            </div>
-            <div className="listText">
-              <h4>ARTIFICIAL INTELLIGENCE R&D INTERN</h4>
-              <h5>
-                <a href="http://www.arvis.com.tr/" target="_blank" rel="noreferrer">
-                  Arvis Teknoloji A.Ş.
-                </a>{" "}
-                | 25 July-02 September 2022
-              </h5>
-              <ul>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Conducting literature and article research in the field of
-                  voice recognition.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Gathering information about voice patterns.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Model trials and tests.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Creating project presentation files and article compilations.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Realization of project presentation.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Doing teamwork and group activity.
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li className="reverseLi">
-            <div className="listText">
-              <h4>R&D INTERN</h4>
-              <h5>
-                <a href="https://www.eteration.com/tr" target="_blank" rel="noreferrer">
-                  Eteration Bilgi Teknolojileri A.Ş.
-                </a>{" "}
-                | 14 March-29 June 2022
-              </h5>
-              <ul>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Conducting article research for the project being worked on.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Preparation of schema for the project.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Laying the first foundations of the programs used in the
-                  project.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Conducting front-end work on the project.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Learning API components within the project.
-                </li>
-                <li>
-                  <img src={listArrow} alt="listİtem" width={12} />
-                  Gaining experience in autonomous driving technology.
-                </li>
-              </ul>
-            </div>
-            <div className="listİmg">
-              <img
-                src={EterationLogo}
-                alt="logo"
-                data-src={EterationLogo}
-                loading="lazy"
-                aria-label="eteration"
-              />
-            </div>
-          </li>
-        </ul>
+        <a className="profile-cv" href="/selim-eminoglu-cv-tr.pdf" hrefLang="tr">
+          Open CV (PDF, TR) <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
+
+      <ol className="experience-timeline" role="list">
+        {experiences.map(({ organization, website, logo, role, start, end, highlights, topics }) => (
+          <li className="experience-entry" key={organization}>
+            <p className="experience-dates">
+              <time dateTime={start.date}>{start.label}</time>
+              <span> – </span>
+              <time dateTime={end.date}>{end.label}</time>
+            </p>
+            <article className="profile-card">
+              <header className="experience-card-heading">
+                <img src={logo} alt="" width="64" height="64" />
+                <div>
+                  <h3>{role}</h3>
+                  <a href={website} target="_blank" rel="noreferrer">
+                    {organization} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </header>
+              <ul className="experience-highlights">
+                {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+              <ul className="experience-topics" aria-label="Focus areas" role="list">
+                {topics.map((topic) => <li key={topic}>{topic}</li>)}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </main>
   );
 }
 

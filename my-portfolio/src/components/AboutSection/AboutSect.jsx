@@ -1,21 +1,34 @@
-import ppCV from "/images/pp-cv.webp";
-import RightArrow from "/icons/right-arrow.webp";
-
+import "../../assets/css/profile-page.css";
 import "./styleAboutSect.css";
-import "../../assets/css/style.css";
+
+const skills = [
+  { name: "HTML", icon: "html-5.webp", url: "https://tr.wikipedia.org/wiki/HTML" },
+  { name: "CSS", icon: "css-3.webp", url: "https://tr.wikipedia.org/wiki/CSS" },
+  { name: "JavaScript", icon: "js.webp", url: "https://tr.wikipedia.org/wiki/JavaScript" },
+  { name: "React", icon: "physics.webp", url: "https://react.dev/" },
+  { name: "Python", icon: "python.webp", url: "https://www.python.org/" },
+  { name: "Sass", icon: "sass.webp", url: "https://sass-lang.com/" },
+  { name: "Bootstrap", icon: "bootstrap.webp", url: "https://getbootstrap.com/" },
+  { name: "React Native", icon: "structure.webp", url: "https://reactnative.dev/" },
+];
 
 function AboutSect() {
   return (
-    <div className="container">
-      <div className="aboutDiv" id="about">
-        <div className="midTitleDiv">
-          <h3>About Me</h3>
+    <main className="profile-page" id="about" aria-labelledby="about-title">
+      <div className="profile-intro">
+        <div>
+          <h2 id="about-title">About Me</h2>
+          <p>Frontend Developer</p>
         </div>
-        <div className="aboutDetail">
-          <div className="aboutİmg">
-            <img src={ppCV} alt="Portrait of Selim Eminoğlu" width="150" height="150" loading="lazy" />
-          </div>
-          <div className="aboutText">
+        <a className="profile-cv" href="/selim-eminoglu-cv-tr.pdf" hrefLang="tr">
+          Open CV (PDF, TR) <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div className="about-content">
+        <div className="profile-card about-bio">
+          <img src="/images/pp-cv.webp" alt="Portrait of Selim Eminoğlu" width="150" height="150" />
+          <div className="about-bio-text">
             <p>
               I&apos;m Selim Eminoğlu, a frontend developer with a background in
               mechatronics engineering. I build user interfaces with JavaScript
@@ -29,171 +42,49 @@ function AboutSect() {
               processing. My internships and frontend bootcamp helped me turn
               that foundation into web development work.
             </p>
-            <div className="downloadBtt">
-              <a href="/selim-eminoglu-cv-tr.pdf" hrefLang="tr">Open My CV (PDF, TR)</a>
-            </div>
           </div>
         </div>
-        <div className="smallTitle">
-          <h3>Education</h3>
-        </div>
-        <ul className="schoolList">
-          <li>
-            <img src={RightArrow} alt="rightLogo" />
-            <div className="schoolDiv">
-              <h3>
-                <a
-                  href="https://www.marmara.edu.tr/"
-                  target="_blank" rel="noreferrer"
-                  aria-label="myUniversity"
-                >
-                  Marmara University
+
+        <section className="about-section" aria-labelledby="education-title">
+          <h3 id="education-title">Education</h3>
+          <ul className="about-education" role="list">
+            <li className="profile-card about-school">
+              <p className="about-school-dates">2018–2023</p>
+              <h4>
+                <a href="https://www.marmara.edu.tr/" target="_blank" rel="noreferrer">
+                  Marmara University <span aria-hidden="true">↗</span>
                 </a>
-              </h3>
+              </h4>
               <p>Mechatronics Engineering</p>
               <p>GANO: 3.05</p>
-              <p>2018-2023</p>
-            </div>
-          </li>
-          <li>
-            <img src={RightArrow} alt="rightLogo" />
-            <div className="schoolDiv">
-              <h3>
-                <a
-                  href="https://bucaanadolulisesi.meb.k12.tr/"
-                  target="_blank" rel="noreferrer"
-                  aria-label="myHighSchool"
-                >
-                  High School Of Buca Anatolia
+            </li>
+            <li className="profile-card about-school">
+              <p className="about-school-dates">2014–2018</p>
+              <h4>
+                <a href="https://bucaanadolulisesi.meb.k12.tr/" target="_blank" rel="noreferrer">
+                  High School Of Buca Anatolia <span aria-hidden="true">↗</span>
                 </a>
-              </h3>
+              </h4>
               <p>Average Grade: 88.16</p>
-              <p>2014-2018</p>
-            </div>
-          </li>
-        </ul>
-        <div className="smallTitle">
-          <h3>Skills</h3>
-        </div>
-        <ul className="skillList">
-          <li>
-            <img
-              src="/icons/html-5.webp"
-              alt="icon"
-              data-src="/icons/html-5.webp"
-              loading="lazy"
-              aria-label="html"
-            />
-            <h4>
-              <a href="https://tr.wikipedia.org/wiki/HTML" target="_blank" rel="noreferrer">
-                HTML
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/css-3.webp"
-              alt="icon"
-              data-src="/icons/css-3.webp"
-              loading="lazy"
-              aria-label="css"
-            />
-            <h4>
-              <a href="https://tr.wikipedia.org/wiki/CSS" target="_blank" rel="noreferrer">
-                CSS
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/js.webp"
-              alt="icon"
-              data-src="/icons/js.webp"
-              loading="lazy"
-              aria-label="javascript"
-            />
-            <h4>
-              <a
-                href="https://tr.wikipedia.org/wiki/JavaScript"
-                target="_blank" rel="noreferrer"
-              >
-                JavaScript
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/physics.webp"
-              alt="icon"
-              data-src="/icons/physics.webp"
-              loading="lazy"
-              aria-label="react"
-            />
-            <h4>
-              <a href="https://react.dev/" target="_blank" rel="noreferrer">
-                React
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/python.webp"
-              alt="icon"
-              data-src="/icons/python.webp"
-              loading="lazy"
-              aria-label="python"
-            />
-            <h4>
-              <a href="https://www.python.org/" target="_blank" rel="noreferrer">
-                Python
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/sass.webp"
-              alt="icon"
-              data-src="/icons/sass.webp"
-              loading="lazy"
-              aria-label="sass"
-            />
-            <h4>
-              <a href="https://sass-lang.com/" target="_blank" rel="noreferrer">
-                Sass
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/bootstrap.webp"
-              alt="icon"
-              data-src="/icons/bootstrap.webp"
-              loading="lazy"
-              aria-label="bootstrap"
-            />
-            <h4>
-              <a href="https://getbootstrap.com/" target="_blank" rel="noreferrer">
-                Bootstrap
-              </a>
-            </h4>
-          </li>
-          <li>
-            <img
-              src="/icons/structure.webp"
-              alt="icon"
-              data-src="/icons/structure.webp"
-              loading="lazy"
-              aria-label="react-native"
-            />
-            <h4>
-              <a href="https://reactnative.dev/" target="_blank" rel="noreferrer">
-                React Native
-              </a>
-            </h4>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section className="about-section" aria-labelledby="skills-title">
+          <h3 id="skills-title">Skills</h3>
+          <ul className="about-skills" role="list">
+            {skills.map(({ name, icon, url }) => (
+              <li key={name}>
+                <a className="profile-card about-skill" href={url} target="_blank" rel="noreferrer">
+                  <img src={`/icons/${icon}`} width="40" height="40" alt="" loading="lazy" />
+                  <span>{name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
 

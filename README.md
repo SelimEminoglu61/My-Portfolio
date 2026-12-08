@@ -32,7 +32,6 @@ Bu proje, kişisel bilgilerimi, projelerimi ve yeteneklerimi modern bir arayüzl
 * Vite
 * CSS
 * Formik & Yup
-* React Toastify
 * React Scroll
 * Intersection Observer
 
@@ -84,11 +83,17 @@ Geliştirme sırasında proje listesi varsayılan olarak `127.0.0.1:3000` adresi
 `.env` dosyası oluştur ve aşağıdaki bilgileri ekle:
 
 ```env
-EMAIL_USER=your_email
-EMAIL_PASS=your_password
+EMAIL_USER=your_gmail_address
+EMAIL_PASS=your_gmail_app_password
+UPSTASH_REDIS_REST_URL=your_upstash_https_url
+UPSTASH_REDIS_REST_TOKEN=your_upstash_write_token
 ```
 
-Thunderman kitap isteği yerelde `backend/.env` dosyasındaki bu değişkenleri kullanır. Canlı site için `EMAIL_USER` ve `EMAIL_PASS` değişkenlerini `my-portfolio` dizinini yayınlayan Vercel projesine ekle. Değişkenler sunucu fonksiyonu tarafından okunur. Vercel, kitap isteği e-postasını `/api/thunderman-request` üzerinden gönderir.
+Canlı site için değişkenleri `my-portfolio` dizinini yayımlayan Vercel projesinin Preview ve Production ortamlarına tanımla. Vercel Marketplace üzerinden Upstash Redis bağlandığında uygulama entegrasyonun tanımladığı `KV_REST_API_URL` ve `KV_REST_API_TOKEN` çiftini de okuyabilir. Yerel geliştirmede bu değerler `my-portfolio/.env.local` dosyasına yazılabilir. SMTP için mevcut `backend/.env` ayarları yerelde de okunur. Gizli değerlere `VITE_` ön eki ekleme.
+
+İletişim formu geçerli biçimdeki `@gmail.com` adresine tek kullanımlık bir bağlantı gönderir. Mesaj, ziyaretçi bağlantıyı açıp sitede onayladığında Selim’e iletilir. Bekleyen mesaj Redis’te en fazla 15 dakika tutulur. Vercel Preview bağlantılarında doğru önizleme adresinin kullanılabilmesi için sistem değişkenleri `VERCEL_ENV` ve `VERCEL_URL` erişilebilir olmalı. Thunderman kitap isteği, aynı SMTP ayarlarını kendi `/api/thunderman-request` fonksiyonuyla kullanır.
+
+İletişim akışını e-posta göndermeden test etmek için `my-portfolio` içinde `node --test test/contact-message.test.js` çalıştır.
 
 Thunderman fragmanı, bileşendeki herkese açık Drive bağlantısından oynatılır. İleride başka bir video kullanılacaksa paylaşım bağlantısı yerelde `my-portfolio/.env.local` dosyasında, canlıda Vercel’de `VITE_THUNDERMAN_DRIVE_URL` olarak tanımlanabilir. Kapak `public/thunderman/fragman-kapagi.jpg` dosyasından yüklenir.
 

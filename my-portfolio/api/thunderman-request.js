@@ -1,8 +1,7 @@
 import { Buffer } from "node:buffer";
 import process from "node:process";
-import nodemailer from "nodemailer";
+import { createPortfolioMailer, portfolioRecipient } from "../server/portfolio-mail.js";
 
-const recipient = "selim.eminoglu.9257@gmail.com";
 const maxBodySize = 4096;
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
 
@@ -29,7 +28,9 @@ async function readBody(request) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-export function createThundermanHandler(env, createTransport = nodemailer.createTransport) {
+export function createThundermanHandler(env, createTransport) {
+  const sendMail = createPortfolioMailer(env, createTransport);
+
   return async function handleThundermanRequest(request, response) {
     if (request.method !== "POST") {
       response.setHeader("Allow", "POST");
@@ -57,24 +58,13 @@ export function createThundermanHandler(env, createTransport = nodemailer.create
       return sendJson(response, 400, { error: "message_too_long" });
     }
 
-    const { EMAIL_USER: user, EMAIL_PASS: pass } = env;
-    if (!user || !pass) {
+    if (!sendMail) {
       return sendJson(response, 503, { error: "mail_unavailable" });
     }
 
     try {
-      const transporter = createTransport({
-        service: "Gmail",
-        auth: { user, pass },
-        connectionTimeout: 8000,
-        greetingTimeout: 8000,
-        socketTimeout: 10000,
-        disableFileAccess: true,
-        disableUrlAccess: true,
-      });
-      const result = await transporter.sendMail({
-        from: user,
-        to: recipient,
+      await sendMail({
+        to: portfolioRecipient,
         replyTo: email,
         subject: "Thunderman kitap isteği",
         text: [
@@ -85,9 +75,6 @@ export function createThundermanHandler(env, createTransport = nodemailer.create
         ].join("\n\n"),
       });
 
-      if (!result.accepted.includes(recipient)) {
-        return sendJson(response, 502, { error: "mail_unavailable" });
-      }
       return sendJson(response, 202, { ok: true });
     } catch (error) {
       console.error("Thunderman request email failed:", error.code ?? error.name);

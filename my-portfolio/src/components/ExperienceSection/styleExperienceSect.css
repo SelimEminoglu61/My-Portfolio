@@ -1,111 +1,158 @@
-.experienceDiv {
-  background-color: #176b87;
-  border-radius: 10px;
-}
-
-.expList {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3rem;
-  margin-top: 2rem;
-  padding-bottom: 2rem;
-  padding-left: 1em;
-}
-
-.normalLi {
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-}
-
-.reverseLi {
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-}
-
-.listText {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5em;
-  color: #fff;
-}
-
-.listText > ul {
+.experience-timeline {
+  display: grid;
+  gap: 1rem;
+  padding: var(--profile-gutter);
   list-style: none;
 }
 
-.listText > h4 {
-  font-size: 14pt;
+.experience-entry {
+  --timeline-gap: 2rem;
+  --date-width: 8rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--timeline-gap);
 }
 
-.listText > ul > li {
-  font-size: 13pt;
+.experience-entry::before,
+.experience-entry::after {
+  position: absolute;
+  left: calc(var(--date-width) + var(--timeline-gap) / 2);
+  content: "";
 }
 
-.listText > ul > li > img {
-  margin-right: 0.3rem;
+.experience-entry:not(:last-child)::before {
+  top: 1.6rem;
+  bottom: -2.6rem;
+  width: 2px;
+  background-color: #508d8c;
+  transform: translateX(-50%);
 }
 
-.listText > h5 > a {
-  color: #053b50;
-}
-
-.listText > h5 > a:visited {
-  color: #053b50;
-}
-
-.listİmg {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.listİmg > img {
-  border: 2px solid #053b50;
-  box-shadow: 10px 8px 15px #fff;
+.experience-entry::after {
+  top: 1.6rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--profile-navy);
   border-radius: 50%;
+  background-color: #64ccc5;
+  transform: translate(-50%, -50%);
+}
+
+.experience-dates {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.experience-dates > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.experience-card-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 1rem);
+}
+
+.experience-card-heading > img {
+  flex: none;
+  width: clamp(2.7rem, 6vw, 4rem);
+  height: clamp(2.7rem, 6vw, 4rem);
+  padding: 0.3rem;
+  border-radius: 0.7rem;
   background-color: #fff;
-  width: 190px;
-  height: 190px;
+  object-fit: contain;
 }
 
-.listİmg > img:hover {
-  box-shadow: none;
-  transition: all 0.5s;
-  cursor: pointer;
+.experience-card-heading h3 {
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  line-height: 1.25;
 }
 
-@media (max-width: 1024px) {
-  .experienceDiv {
-    width: 80%;
+.experience-card-heading a {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--profile-mint);
+  font-size: 0.9rem;
+  text-underline-offset: 0.24em;
+}
+
+.experience-card-heading a:hover {
+  color: #fff;
+}
+
+.experience-highlights {
+  display: grid;
+  gap: 0.4rem;
+  padding-inline-start: 1.15rem;
+  color: #e2eff2;
+  line-height: 1.55;
+}
+
+.experience-highlights li::marker {
+  color: #8de1d9;
+}
+
+.experience-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.experience-topics li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #538290;
+  border-radius: 0.4rem;
+  background-color: #144957;
+  color: #ebfaf9;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 700px) {
+  .experience-entry {
+    --date-width: 0.35rem;
+    --timeline-gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    padding-inline-start: calc(var(--date-width) + var(--timeline-gap));
+  }
+
+  .experience-entry::before,
+  .experience-entry::after {
+    left: var(--date-width);
+  }
+
+  .experience-entry:not(:last-child)::before {
+    top: 0.6rem;
+    bottom: -1.6rem;
+  }
+
+  .experience-entry::after {
+    top: 0.6rem;
+  }
+
+  .experience-dates {
     display: flex;
-    flex-direction: column;
-    justify-self: center;
-  }
-  .expList {
+    flex-wrap: wrap;
     padding: 0;
+    text-align: left;
   }
-  .reverseLi {
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 2rem;
-    padding-bottom: 1em;
-  }
-  .normalLi {
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-  .listText > ul > li {
-    font-size: 12pt;
-  }
-}
 
-@media (max-width: 800px) {
-  .listText {
-    padding-left: 0.4rem;
+  .experience-dates > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
   }
 }
