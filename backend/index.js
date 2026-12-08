@@ -61,8 +61,8 @@ app.post("/", cors(postCors), async (req, res) => {
   let transporter = nodemailer.createTransport({
     service: "Gmail",
     auth: {
-      user: "1967selim61@gmail.com",
-      pass: "xjps lnnh rfmn pfmv",
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
     },
   });
 
