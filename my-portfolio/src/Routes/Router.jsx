@@ -1,43 +1,27 @@
-import { useRoutes } from "react-router-dom";
-import React, { lazy, Suspense } from "react";
-
+import { lazy } from "react";
+import { Link, useRoutes } from "react-router-dom";
 import MainPage from "../pages/MainPage";
 
 const AboutPage = lazy(() => import("../pages/AboutPage"));
-const ExpPage = lazy(() => import("../pages/ExpPage"));
+const ExperiencePage = lazy(() => import("../pages/ExpPage"));
 const ContactPage = lazy(() => import("../pages/ContactPage"));
 
-import "../assets/css/style.css";
+function NotFound() {
+  return (
+    <main className="container">
+      <h1>Page not found</h1>
+      <p>The address may have changed.</p>
+      <Link to="/">Back to home</Link>
+    </main>
+  );
+}
 
-const Router = () => {
-  const routes = useRoutes([
+export default function Router() {
+  return useRoutes([
     { path: "/", element: <MainPage /> },
-    {
-      path: "/about",
-      element: (
-        <Suspense classname="fallback">
-          <AboutPage />
-        </Suspense>
-      ),
-    },
-    {
-      path: "/contact",
-      element: (
-        <Suspense classname="fallback">
-          <ContactPage />
-        </Suspense>
-      ),
-    },
-    {
-      path: "/experience",
-      element: (
-        <Suspense classname="fallback">
-          <ExpPage />
-        </Suspense>
-      ),
-    },
+    { path: "/about", element: <AboutPage /> },
+    { path: "/experience", element: <ExperiencePage /> },
+    { path: "/contact", element: <ContactPage /> },
+    { path: "*", element: <NotFound /> },
   ]);
-  return routes;
-};
-
-export default Router;
+}

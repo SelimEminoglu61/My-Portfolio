@@ -1,156 +1,184 @@
+import { useEffect, useState } from "react";
 import "./styleShortInfo.css";
-import "../../assets/css/style.css";
-import { useState, useEffect } from "react";
+
+const projectsUrl = import.meta.env.DEV
+  ? "/api/myprojects"
+  : "https://my-portfolio-fggu.onrender.com/api/myprojects";
+
+const netMateUrl = "https://github.com/SelimEminoglu61/NetMate/tree/selim";
+
+function projectScore(project) {
+  return (project.forks ?? 0) + (project.open_issues ?? 0) + (project.stars ?? 0);
+}
+
+const sortOptions = {
+  1: (a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at),
+  2: (a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at),
+  3: (a, b) => a.name.localeCompare(b.name),
+  4: (a, b) => b.name.localeCompare(a.name),
+  5: (a, b) => projectScore(b) - projectScore(a),
+  6: (a, b) => projectScore(a) - projectScore(b),
+};
+
+function isNetMate(project) {
+  return project.name.toLowerCase() === "netmate";
+}
+
+function renderProjectStats(project) {
+  if (!project) return null;
+
+  const stats = [
+    { label: "star", icon: "☆", count: project.stars },
+    { label: "fork", icon: "⑂", count: project.forks },
+    { label: "open issue", icon: "⊙", count: project.open_issues },
+  ].filter(({ count }) => Number.isInteger(count) && count >= 0);
+
+  if (stats.length === 0) return null;
+
+  return (
+    <ul className="project-stats" aria-label="GitHub repository statistics">
+      {stats.map(({ label, icon, count }) => (
+        <li key={label}>
+          <span className="project-stat-icon" aria-hidden="true">{icon}</span>
+          <span><strong>{count}</strong> {label}{count === 1 ? "" : "s"}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function renderProjectLink(name, url, opensInNewTab = false) {
+  return (
+    <a
+      className="project-link"
+      href={url}
+      target={opensInNewTab ? "_blank" : undefined}
+      rel={opensInNewTab ? "noreferrer" : undefined}
+      aria-label={`View ${name} on GitHub`}
+    >
+      View on GitHub <span className="project-arrow" aria-hidden="true">↗</span>
+    </a>
+  );
+}
 
 function ShortInfoSection() {
-  const [myProjects, setMyProjects] = useState([]);
+  const [projects, setProjects] = useState([]);
   const [sortType, setSortType] = useState("1");
   const [errorStatus, setErrorStatus] = useState("");
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
+    const request = new AbortController();
+
+    async function fetchProjects() {
       try {
-        const response = await fetch(
-          "https://my-portfolio-fggu.onrender.com/api/myprojects"
-        );
-        const data = await response.json();
+        const response = await fetch(projectsUrl, { signal: request.signal });
+        if (!response.ok) throw new Error("Project request failed");
 
-        if (sortType == "1") {
-          const takeArr = data.data;
+        const { data } = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid project data");
 
-          const sorted = [...takeArr].sort(
-            (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
-          );
-
-          setMyProjects(sorted);
-        } else if (sortType == "2") {
-          const takeArr = data.data;
-
-          const sorted = [...takeArr].sort(
-            (a, b) => new Date(a.updated_at) - new Date(b.updated_at)
-          );
-
-          setMyProjects(sorted);
-        } else if (sortType == "3") {
-          const takeArr = data.data;
-
-          const sorted = [...takeArr].sort((a, b) =>
-            a.name.localeCompare(b.name)
-          );
-
-          setMyProjects(sorted);
-        } else if (sortType == "4") {
-          const takeArr = data.data;
-
-          const sorted = [...takeArr].sort((a, b) =>
-            b.name.localeCompare(a.name)
-          );
-
-          setMyProjects(sorted);
-        } else if (sortType == "5") {
-          const takeArr = data.data;
-
-          const sorted = [...takeArr].sort(
-            (a, b) =>
-              b.forks +
-              b.open_issues +
-              b.watchers -
-              (a.forks + a.open_issues + a.watchers)
-          );
-
-          setMyProjects(sorted);
-        } else if (sortType == "6") {
-          const takeArr = data.data;
-
-          const sorted = [...takeArr].sort(
-            (a, b) =>
-              a.forks +
-              a.open_issues +
-              a.watchers -
-              (b.forks + b.open_issues + b.watchers)
-          );
-
-          setMyProjects(sorted);
-        }
-      } catch (err) {
-        setErrorStatus(err);
+        const publicProjects = data
+          .filter((project) => project?.private === false && typeof project.name === "string")
+          .map((project) => ({
+            ...project,
+            // GitHub's legacy watchers fields also count stars.
+            stars: project.stargazers_count ?? project.watchers_count ?? project.watchers,
+          }));
+        setProjects(publicProjects);
+      } catch {
+        if (!request.signal.aborted) setErrorStatus("The GitHub project list could not be loaded.");
       } finally {
-        setLoading(false);
+        if (!request.signal.aborted) setLoading(false);
       }
-    };
+    }
 
-    fetchData();
-  }, [sortType]);
+    fetchProjects();
+    return () => request.abort();
+  }, [attempt]);
 
-  function handleSelect(event) {
-    setSortType(event.target.value);
+  const featuredProject = projects.find(isNetMate);
+  const otherProjects = projects.filter((project) => !isNetMate(project)).sort(sortOptions[sortType]);
+
+  function retryProjects() {
+    setErrorStatus("");
+    setLoading(true);
+    setAttempt((previous) => previous + 1);
   }
 
   return (
-    <div className="container">
-      <div className="backgrDiv">
+    <section className="container" aria-labelledby="projects-heading">
+      <div className="project-section">
         <div className="midTitleDiv">
-          <h3>My Projects</h3>
+          <h3 id="projects-heading">My Projects</h3>
         </div>
 
-        <div className="sortDiv">
-          <p>
-            <label htmlFor="sortSelect">Sort:</label>
+        <div className="project-content">
+          <article className="project-card featured-netmate" aria-labelledby="netmate-title">
+            <img src="/images/netmate-logo.jpg" alt="" width="768" height="512" loading="lazy" />
+            <div className="featured-netmate-copy">
+              <h4 id="netmate-title">NetMate</h4>
+              <p>A social media platform built with React, Sass, Express and MongoDB.</p>
+              <p>My contributions include protected routes, the feed API and like interactions.</p>
+              {renderProjectStats(featuredProject)}
+              {renderProjectLink("NetMate", netMateUrl)}
+            </div>
+          </article>
+
+          <div className="project-sort">
+            <label htmlFor="sortSelect">Sort projects</label>
             <select
-              className="sortSelect"
-              name="sortSelect"
               id="sortSelect"
-              onChange={handleSelect}
+              value={sortType}
+              onChange={(event) => setSortType(event.target.value)}
+              disabled={loading || otherProjects.length === 0}
             >
-              <option value="1">Update Time(Close to Far)</option>
-              <option value="2">Update Time(Far to Close)</option>
-              <option value="3">Alphabetic(A-Z)</option>
-              <option value="4">Alphabetic(Z-A)</option>
-              <option value="5">Score(High to Low)</option>
-              <option value="6">Score(Low to High)</option>
+              <option value="1">Recently updated</option>
+              <option value="2">Oldest update first</option>
+              <option value="3">Name (A–Z)</option>
+              <option value="4">Name (Z–A)</option>
+              <option value="5">Score (high to low)</option>
+              <option value="6">Score (low to high)</option>
             </select>
-          </p>
-        </div>
-        <div className="myProjectsDiv">
-          {loading && (
-            <div className="loading">
-              <h4>Yükleniyor...</h4>
+          </div>
+
+          {loading && <p className="project-status" role="status">Loading GitHub projects…</p>}
+
+          {errorStatus && (
+            <div className="project-status project-error">
+              <p role="status">{errorStatus}</p>
+              <button type="button" onClick={retryProjects}>Try again</button>
             </div>
           )}
-          {errorStatus != "" ? (
-            <div className="errorDiv">
-              <p>Error:{errorStatus}</p>
-            </div>
-          ) : (
-            myProjects.map((projects, i) => {
+
+          {!loading && !errorStatus && otherProjects.length === 0 && (
+            <p className="project-status" role="status">No other public projects to show.</p>
+          )}
+
+          <ul className="project-grid">
+            {otherProjects.map((project) => {
+              const updatedDate = project.updated_at?.slice(0, 10);
               return (
-                <div key={i} className="projectsLine">
-                  <div className="projectİnfo">
-                    <h3>{projects.name.toUpperCase()}</h3>
-                    <p>{projects.description}</p>
-                    <p>Last Update: {projects.updated_at.slice(0, 10)}</p>
-                    <p>
-                      Want to see more{" "}
-                      <a href={projects.html_url} target="_blank">
-                        click
-                      </a>{" "}
-                      here.
-                    </p>
-                  </div>
-                  <div className="projectNumber">
-                    <p>Forks: {projects.forks}</p>
-                    <p>Watchers: {projects.watchers}</p>
-                    <p>İssues: {projects.open_issues}</p>
-                  </div>
-                </div>
+                <li key={project.id}>
+                  <article className="project-card">
+                    <h4>{project.name}</h4>
+                    {project.description && <p>{project.description}</p>}
+                    <div className="project-card-details">
+                      {renderProjectStats(project)}
+                      {updatedDate && (
+                        <p className="project-updated">Updated <time dateTime={updatedDate}>{updatedDate}</time></p>
+                      )}
+                      {renderProjectLink(project.name, project.html_url, true)}
+                    </div>
+                  </article>
+                </li>
               );
-            })
-          )}
+            })}
+          </ul>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

@@ -1,0 +1,143 @@
+.thunderman-section {
+  margin-block-start: 1.5rem;
+}
+
+.thunderman-panel {
+  background: #64ccc5;
+  padding: 1rem 0 2rem;
+}
+
+.thunderman-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 1.6rem);
+  width: 90%;
+  margin: 1.25rem auto 0;
+}
+
+.thunderman-trailer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 15px;
+  background: #053b50;
+}
+
+.thunderman-trailer-button {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thunderman-trailer-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thunderman-trailer-button span {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-end: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #053b50;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.thunderman-trailer-button:focus-visible,
+.thunderman-drive-link:focus-visible {
+  outline: 2px solid #053b50;
+  outline-offset: 3px;
+}
+
+.thunderman-drive-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: #17383f;
+}
+
+.thunderman-request {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid #36758a;
+  border-radius: 15px;
+  background: #053b50;
+  color: #fff;
+}
+
+.thunderman-request h4 {
+  font-size: 1.3rem;
+}
+
+.thunderman-request p {
+  color: #d5ebef;
+  line-height: 1.45;
+}
+
+.thunderman-request label {
+  margin-top: 0.25rem;
+}
+
+.thunderman-request label span {
+  color: #d5ebef;
+  font-size: 0.85em;
+}
+
+.thunderman-request input,
+.thunderman-request textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #b6ede8;
+  border-radius: 8px;
+  background: #f3fcfc;
+  color: #17383f;
+  font: inherit;
+}
+
+.thunderman-request textarea {
+  resize: vertical;
+}
+
+.thunderman-request button {
+  align-self: flex-start;
+  min-height: 2.5rem;
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: #b6ede8;
+  color: #17383f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.thunderman-request button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.thunderman-request :focus-visible {
+  outline: 2px solid #b6ede8;
+  outline-offset: 3px;
+}
+
+.thunderman-request [role="alert"] {
+  color: #ffd9ce;
+}
+
+@media (max-width: 950px) {
+  .thunderman-content {
+    grid-template-columns: 1fr;
+  }
+}

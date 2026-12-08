@@ -25,7 +25,7 @@ function ExperienceSect() {
             <div className="listText">
               <h4>FRONT END DEVELOPER/BOOTCAMP</h4>
               <h5>
-                <a href="https://www.turkcell.com.tr/" target="_blank">
+                <a href="https://www.turkcell.com.tr/" target="_blank" rel="noreferrer">
                   Turkcell
                 </a>{" "}
                 | 06 March 2023 -13 September 2023
@@ -68,7 +68,7 @@ function ExperienceSect() {
             <div className="listText">
               <h4>INTERN</h4>
               <h5>
-                <a href="https://www.khenda.com/tr" target="_blank">
+                <a href="https://www.khenda.com/tr" target="_blank" rel="noreferrer">
                   Khenda Teknoloji A.Ş.
                 </a>{" "}
                 | 03 October 2022 -05 January 2023
@@ -123,7 +123,7 @@ function ExperienceSect() {
             <div className="listText">
               <h4>ARTIFICIAL INTELLIGENCE R&D INTERN</h4>
               <h5>
-                <a href="http://www.arvis.com.tr/" target="_blank">
+                <a href="http://www.arvis.com.tr/" target="_blank" rel="noreferrer">
                   Arvis Teknoloji A.Ş.
                 </a>{" "}
                 | 25 July-02 September 2022
@@ -161,7 +161,7 @@ function ExperienceSect() {
             <div className="listText">
               <h4>R&D INTERN</h4>
               <h5>
-                <a href="https://www.eteration.com/tr" target="_blank">
+                <a href="https://www.eteration.com/tr" target="_blank" rel="noreferrer">
                   Eteration Bilgi Teknolojileri A.Ş.
                 </a>{" "}
                 | 14 March-29 June 2022

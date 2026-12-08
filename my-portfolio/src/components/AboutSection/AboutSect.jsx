@@ -13,25 +13,24 @@ function AboutSect() {
         </div>
         <div className="aboutDetail">
           <div className="aboutİmg">
-            <img src={ppCV} alt="image" data-src={ppCV} loading="lazy" />
+            <img src={ppCV} alt="Portrait of Selim Eminoğlu" width="150" height="150" loading="lazy" />
           </div>
           <div className="aboutText">
             <p>
-              When i was on first class at university,i met with
-              software.Firstly, i learned how to code for basic problems and
-              process of solve problems.My first language what learn how to code
-              to me is C.After, i wanted to learn more and looked for this. I
-              learned Python with videos and solve problems.On my school life, i
-              can tried to use C++ and with it i learned Object Oriented
-              Programming.I took AI and Image Processing lessons.I made
-              gradueated projects about image processing.With interns what i
-              worked on different places grow up to me.After my last bootcamp, i
-              decided to work as front end developer.
+              I&apos;m Selim Eminoğlu, a frontend developer with a background in
+              mechatronics engineering. I build user interfaces with JavaScript
+              and React. On NetMate, I worked on protected routes, connected
+              the feed to the API, and built like and unlike interactions.
+            </p>
+            <p>
+              I started programming with C at university and later learned
+              Python and object-oriented programming in C++. I studied AI and
+              image processing and worked on graduation projects in image
+              processing. My internships and frontend bootcamp helped me turn
+              that foundation into web development work.
             </p>
             <div className="downloadBtt">
-              <a href="/selim-eminoglu-cv.zip" aria-label="myCv">
-                <button aria-label="myCvButton">Download My CV</button>
-              </a>
+              <a href="/selim-eminoglu-cv-tr.pdf" hrefLang="tr">Open My CV (PDF, TR)</a>
             </div>
           </div>
         </div>
@@ -45,10 +44,10 @@ function AboutSect() {
               <h3>
                 <a
                   href="https://www.marmara.edu.tr/"
-                  target="_blank"
+                  target="_blank" rel="noreferrer"
                   aria-label="myUniversity"
                 >
-                  Marmara Unıversity
+                  Marmara University
                 </a>
               </h3>
               <p>Mechatronics Engineering</p>
@@ -62,7 +61,7 @@ function AboutSect() {
               <h3>
                 <a
                   href="https://bucaanadolulisesi.meb.k12.tr/"
-                  target="_blank"
+                  target="_blank" rel="noreferrer"
                   aria-label="myHighSchool"
                 >
                   High School Of Buca Anatolia
@@ -86,7 +85,7 @@ function AboutSect() {
               aria-label="html"
             />
             <h4>
-              <a href="https://tr.wikipedia.org/wiki/HTML" target="_blank">
+              <a href="https://tr.wikipedia.org/wiki/HTML" target="_blank" rel="noreferrer">
                 HTML
               </a>
             </h4>
@@ -100,7 +99,7 @@ function AboutSect() {
               aria-label="css"
             />
             <h4>
-              <a href="https://tr.wikipedia.org/wiki/CSS" target="_blank">
+              <a href="https://tr.wikipedia.org/wiki/CSS" target="_blank" rel="noreferrer">
                 CSS
               </a>
             </h4>
@@ -116,9 +115,9 @@ function AboutSect() {
             <h4>
               <a
                 href="https://tr.wikipedia.org/wiki/JavaScript"
-                target="_blank"
+                target="_blank" rel="noreferrer"
               >
-                Javascript
+                JavaScript
               </a>
             </h4>
           </li>
@@ -131,7 +130,7 @@ function AboutSect() {
               aria-label="react"
             />
             <h4>
-              <a href="https://react.dev/" target="_blank">
+              <a href="https://react.dev/" target="_blank" rel="noreferrer">
                 React
               </a>
             </h4>
@@ -145,7 +144,7 @@ function AboutSect() {
               aria-label="python"
             />
             <h4>
-              <a href="https://www.python.org/" target="_blank">
+              <a href="https://www.python.org/" target="_blank" rel="noreferrer">
                 Python
               </a>
             </h4>
@@ -159,8 +158,8 @@ function AboutSect() {
               aria-label="sass"
             />
             <h4>
-              <a href="https://sass-lang.com/" target="_blank">
-                SASS
+              <a href="https://sass-lang.com/" target="_blank" rel="noreferrer">
+                Sass
               </a>
             </h4>
           </li>
@@ -173,7 +172,7 @@ function AboutSect() {
               aria-label="bootstrap"
             />
             <h4>
-              <a href="https://getbootstrap.com/" target="_blank">
+              <a href="https://getbootstrap.com/" target="_blank" rel="noreferrer">
                 Bootstrap
               </a>
             </h4>
@@ -187,7 +186,7 @@ function AboutSect() {
               aria-label="react-native"
             />
             <h4>
-              <a href="https://reactnative.dev/" target="_blank">
+              <a href="https://reactnative.dev/" target="_blank" rel="noreferrer">
                 React Native
               </a>
             </h4>

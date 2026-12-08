@@ -22,10 +22,16 @@
 }
 
 .aboutText > p {
-  color: #eee;
+  max-width: 65ch;
+  color: #17383f;
   font-size: 14pt;
-  text-align: center;
-  margin-right: 1em;
+  line-height: 1.55;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+
+.aboutText > p + p {
+  margin-top: 0.7rem;
 }
 
 .downloadBtt {
@@ -34,7 +40,7 @@
   justify-content: center;
 }
 
-.downloadBtt > a > button {
+.downloadBtt > a {
   padding: 0.5em 1em;
   background-color: #053b50;
   border: 2px solid #64ccc5;
@@ -45,9 +51,10 @@
   -webkit-box-shadow: 9px 6px 0px 1px #000;
   -moz-box-shadow: 9px 6px 0px 1px #000;
   color: #fff;
+  text-decoration: none;
 }
 
-.downloadBtt > a > button:hover {
+.downloadBtt > a:hover, .downloadBtt > a:focus-visible {
   box-shadow: none;
   transition: all 0.5s;
 }

@@ -66,37 +66,40 @@
   }
 }
 
-.titleBlue {
+.nameTitle {
   color: #64ccc5;
   font-size: 40pt;
   font-family: "Inter", monospace;
+  line-height: 1.15;
 }
 
-.titleWhite {
-  border-right: solid 3px #64ccc5;
-  white-space: nowrap;
-  color: #64ccc5;
+.nameLine {
+  display: grid;
+}
+
+.nameLine > span {
+  grid-area: 1 / 1;
+  justify-self: start;
   background-color: #053b50;
-  text-align: start;
-  font-family: "Inter", monospace;
-  font-size: 40pt;
-  overflow: hidden;
-  box-sizing: content-box;
-  animation: typing 6s steps(6) infinite, cursor 0.8s infinite alternate;
 }
 
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 6ch;
-  }
+.nameSizer {
+  visibility: hidden;
+}
+
+.nameText[data-typing]::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.76em;
+  margin-inline-start: 0.06em;
+  background-color: currentColor;
+  animation: cursor 0.8s step-end infinite;
 }
 
 @keyframes cursor {
   50% {
-    border-color: transparent;
+    opacity: 0;
   }
 }
 
@@ -197,6 +200,9 @@
   .textDiv {
     margin-left: 0rem;
   }
+  .nameTitle {
+    font-size: clamp(2rem, 6.1vw, 40pt);
+  }
 }
 
 @media (max-width: 540px) {
@@ -207,16 +213,29 @@
     width: 350px;
     height: 350px;
   }
+  .textDiv {
+    width: min(16rem, calc(100% - 2rem));
+  }
   .borderText > h2 {
-    font-size: 20pt;
+    font-size: clamp(1.65rem, 6vw, 2rem);
   }
   .borderText > p {
-    font-size: 20pt;
+    font-size: clamp(1rem, 4.8vw, 1.5rem);
   }
 }
 
-@media (max-width: 360px) {
-  .titleWhite {
-    width: 130px;
+@media (prefers-reduced-motion: reduce) {
+  .nameSizer {
+    visibility: visible;
+  }
+  .nameText {
+    display: none;
+  }
+  .borderText:hover, .imgDiv {
+    animation: none;
+  }
+  .imgDiv:hover, .imgDiv:not(:hover) {
+    transform: none;
+    transition: none;
   }
 }

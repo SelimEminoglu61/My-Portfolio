@@ -1,9 +1,9 @@
 import { createRequire } from "module";
+import { getPublicProjects } from "./services/github-projects.js";
 const require = createRequire(import.meta.url);
 
 require("dotenv").config();
 
-import { Octokit } from "octokit";
 const express = require("express");
 const app = express();
 const nodemailer = require("nodemailer");
@@ -12,22 +12,17 @@ const cors = require("cors");
 app.use(express.json());
 app.use(cors());
 
-const octokit = new Octokit({
-  auth: process.env.API_KEY,
-});
-
-const projects = await octokit.request("GET /user/repos", {
-  headers: {
-    "X-GitHub-Api-Version": "2022-11-28",
-  },
-});
-
 app.get("/api/contact", (req, res) => {
   res.send(process.env.MY_NUMBER);
 });
 
-app.get("/api/myprojects", (req, res) => {
-  res.send(projects);
+app.get("/api/myprojects", async (req, res) => {
+  try {
+    res.json({ data: await getPublicProjects() });
+  } catch (error) {
+    console.error("GitHub project list unavailable:", error.status ?? error.name);
+    res.status(503).json({ error: "The GitHub project list is temporarily unavailable." });
+  }
 });
 
 app.get("/", (req, res) => {

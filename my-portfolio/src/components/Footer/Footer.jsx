@@ -5,20 +5,26 @@ import "../../assets/css/style.css";
 
 function Footer() {
   const [myNumber, setMyNumber] = useState("");
-  const [myNumberError, setMyNumberError] = useState("");
 
   useEffect(() => {
-    const fetchNumber = async () => {
+    const request = new AbortController();
+
+    async function fetchNumber() {
       try {
-        const response = await fetch(
-          "https://my-portfolio-fggu.onrender.com/api/contact"
-        );
-        const data = await response.json();
-        setMyNumber(data);
-      } catch (err) {
-        setMyNumberError(err);
+        const response = await fetch("https://my-portfolio-fggu.onrender.com/api/contact", {
+          signal: request.signal,
+        });
+        if (!response.ok) return;
+
+        const number = (await response.text()).trim().replace(/[+"\s-]/g, "");
+        if (/^[1-9]\d{6,14}$/.test(number)) setMyNumber(number);
+      } catch {
+        // Show the WhatsApp label until a valid configured number is available.
       }
-    };
+    }
+
+    fetchNumber();
+    return () => request.abort();
   }, []);
 
   return (
@@ -33,14 +39,14 @@ function Footer() {
                   <img src="/icons/instagram.webp" alt="" loading="lazy" />
                   <a
                     href="https://www.instagram.com/selimeminoglu/"
-                    target="_blank"
+                    target="_blank" rel="noreferrer"
                   >
                     İnstagram
                   </a>
                 </li>
                 <li>
                   <img src="/icons/twitter.webp" alt="" loading="lazy" />
-                  <a href="https://x.com/SelimEminolu3" target="_blank">
+                  <a href="https://x.com/SelimEminolu3" target="_blank" rel="noreferrer">
                     Twitter
                   </a>
                 </li>
@@ -48,7 +54,7 @@ function Footer() {
                   <img src="/icons/facebook.webp" alt="" loading="lazy" />
                   <a
                     href="https://www.facebook.com/selim.eminoglu.92?locale=tr_TR"
-                    target="_blank"
+                    target="_blank" rel="noreferrer"
                   >
                     Facebook
                   </a>
@@ -60,7 +66,7 @@ function Footer() {
               <ul>
                 <li>
                   <img src="/icons/github_small.webp" alt="" loading="lazy" />
-                  <a href="https://github.com/SelimEminoglu61" target="_blank">
+                  <a href="https://github.com/SelimEminoglu61" target="_blank" rel="noreferrer">
                     Github
                   </a>
                 </li>
@@ -68,20 +74,18 @@ function Footer() {
                   <img src="/icons/linkedin_small.webp" alt="" loading="lazy" />
                   <a
                     href="https://www.linkedin.com/in/selim-eminoglu/"
-                    target="_blank"
+                    target="_blank" rel="noreferrer"
                   >
                     Linkedin
                   </a>
                 </li>
                 <li>
                   <img src="/icons/whatsapp_small.webp" alt="" loading="lazy" />
-                  <a href={`https://wa.me/${myNumber}`} target="_blank">
-                    {myNumberError != "" ? (
-                      <p>Not Found Number</p>
-                    ) : (
-                      <p>Whatsapp</p>
-                    )}
-                  </a>
+                  {myNumber ? (
+                    <a href={`https://wa.me/${myNumber}`} target="_blank" rel="noreferrer">Whatsapp</a>
+                  ) : (
+                    <span>Whatsapp</span>
+                  )}
                 </li>
               </ul>
             </div>

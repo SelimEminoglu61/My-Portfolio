@@ -59,12 +59,23 @@ Bu proje, kişisel bilgilerimi, projelerimi ve yeteneklerimi modern bir arayüzl
 
 ## 📦 Installation
 
-Projeyi lokal ortamda çalıştırmak için:
+Depo kökünden iki terminal aç. İlk terminalde backend'i başlat:
 
 ```bash
-npm install
+cd backend
+npm ci
+npm start
+```
+
+İkinci terminalde frontend'i başlat:
+
+```bash
+cd my-portfolio
+npm ci
 npm run dev
 ```
+
+Geliştirme sırasında proje listesi varsayılan olarak `127.0.0.1:3000` adresindeki backend'i kullanır. Açık GitHub projelerini listelemek için `API_KEY` gerekmez.
 
 ---
 
@@ -76,6 +87,10 @@ npm run dev
 EMAIL_USER=your_email
 EMAIL_PASS=your_password
 ```
+
+Thunderman kitap isteği yerelde `backend/.env` dosyasındaki bu değişkenleri kullanır. Canlı site için `EMAIL_USER` ve `EMAIL_PASS` değişkenlerini `my-portfolio` dizinini yayınlayan Vercel projesine ekle. Değişkenler sunucu fonksiyonu tarafından okunur. Vercel, kitap isteği e-postasını `/api/thunderman-request` üzerinden gönderir.
+
+Thunderman fragmanı, bileşendeki herkese açık Drive bağlantısından oynatılır. İleride başka bir video kullanılacaksa paylaşım bağlantısı yerelde `my-portfolio/.env.local` dosyasında, canlıda Vercel’de `VITE_THUNDERMAN_DRIVE_URL` olarak tanımlanabilir. Kapak `public/thunderman/fragman-kapagi.jpg` dosyasından yüklenir.
 
 ---
 

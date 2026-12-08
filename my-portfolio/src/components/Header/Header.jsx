@@ -1,81 +1,63 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./styleHeader.css";
 import homePng from "/icons/home.webp";
 import userPng from "/icons/user.webp";
 import telephonePng from "/icons/telephone.webp";
-import breifcasePng from "/icons/briefcase.webp";
+import briefcasePng from "/icons/briefcase.webp";
+
+const navigation = [
+  { to: "/", label: "Home", icon: homePng },
+  { to: "/about", label: "About", icon: userPng },
+  { to: "/experience", label: "Experience", icon: briefcasePng },
+  { to: "/contact", label: "Contact", icon: telephonePng },
+];
 
 function Header() {
-  const [onClickMenu, setOnClickMenu] = useState(false);
   const [isOpenMenu, setIsOpenMenu] = useState(false);
+  const menuButton = useRef(null);
 
-  function isOpenHamMenu() {
-    if (isOpenMenu == false) {
-      setIsOpenMenu(true);
-      setOnClickMenu(true);
-    } else {
+  function closeOnEscape(event) {
+    if (event.key === "Escape" && isOpenMenu) {
       setIsOpenMenu(false);
-      setOnClickMenu(false);
+      menuButton.current?.focus();
     }
   }
 
   return (
-    <div className="headerDiv">
+    <header className="headerDiv" onKeyDown={closeOnEscape}>
       <div>
         <h1 className="bigTitle">Selim.Dev</h1>
       </div>
-      <div className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <ul className="navbarList">
-          <Link to="/">
-            <li>Home</li>
-          </Link>
-          <Link to="/about">
-            <li>About</li>
-          </Link>
-          <Link to="/experience">
-            <li>Experience</li>
-          </Link>
-          <Link to="/contact">
-            <li>Contact</li>
-          </Link>
+          {navigation.map(({ to, label }) => (
+            <li key={to}><Link to={to}>{label}</Link></li>
+          ))}
         </ul>
-      </div>
-      <div
-        className={onClickMenu ? "hamMenuBlue" : "hamMenu"}
-        onClick={() => isOpenHamMenu()}
-      ></div>
-      {isOpenMenu && (
-        <nav className="burgerList" aria-label="Ana Menü">
-          <ul aria-hidden={!isOpenMenu}>
-            <li>
-              <Link to="/">
-                <img src={homePng} alt="" width={20} height={20} />
-                Home
+      </nav>
+      <button
+        className={isOpenMenu ? "hamMenu hamMenuBlue" : "hamMenu"}
+        type="button"
+        aria-label={isOpenMenu ? "Close menu" : "Open menu"}
+        aria-expanded={isOpenMenu}
+        aria-controls="mobile-navigation"
+        ref={menuButton}
+        onClick={() => setIsOpenMenu(!isOpenMenu)}
+      />
+      <nav id="mobile-navigation" className="burgerList" aria-label="Mobile navigation" hidden={!isOpenMenu}>
+        <ul>
+          {navigation.map(({ to, label, icon }) => (
+            <li key={to}>
+              <Link to={to} onClick={() => setIsOpenMenu(false)}>
+                <img src={icon} alt="" width={20} height={20} />
+                {label}
               </Link>
             </li>
-            <li>
-              <Link to="/about">
-                <img src={userPng} alt="" width={20} height={20} />
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/experience">
-                <img src={breifcasePng} alt="" width={20} height={20} />
-                Experience
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact">
-                <img src={telephonePng} alt="" width={20} height={20} />
-                Contact
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
-    </div>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }
 

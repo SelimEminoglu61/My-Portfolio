@@ -167,7 +167,7 @@ function Form() {
           onChange={handleChange}
           className="nameInput"
           rows="10"
-          columns="100"
+          cols={100}
           required
           maxLength="1500"
           placeholder="Limit to 1500 characters"

@@ -1,27 +1,23 @@
-import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
-import { terser } from "rollup-plugin-terser";
+import { createThundermanHandler } from "./api/thunderman-request.js";
 
 export default defineConfig({
-  build: {
-    rollupOptions: {
-      plugins: [terser()],
-      output: {
-        manualChunks: undefined,
+  plugins: [
+    react(),
+    {
+      name: "thunderman-request",
+      configureServer(server) {
+        const backendEnvDir = fileURLToPath(new URL("../backend/", import.meta.url));
+        const mailEnv = loadEnv(server.config.mode, backendEnvDir, "EMAIL_");
+        server.middlewares.use("/api/thunderman-request", createThundermanHandler(mailEnv));
       },
     },
-
-    terserOptions: {
-      compress: {
-        drop_console: true,
-      },
+  ],
+  server: {
+    proxy: {
+      "/api/myprojects": "http://127.0.0.1:3000",
     },
   },
-  css: {
-    postcss: {
-      config: require("./src/postcss.config.cjs"),
-    },
-  },
-
-  plugins: [react()],
 });
