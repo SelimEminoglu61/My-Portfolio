@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "proxy": "https://my-portfolio-backend-three.vercel.app/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,22 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "animate.css": "^4.1.1",
     "formik": "^2.4.5",
-    "intersection-observer": "^0.12.2",
     "nodemailer": "10.6.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.3.0",
-    "react-scroll": "^1.9.3",
-    "rollup-plugin-terser": "^7.0.2",
     "yup": "^1.6.1"
   },
   "devDependencies": {
-    "@rollup/plugin-terser": "^0.4.4",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
-    "@vitejs/plugin-react": "^4.1.0",
     "@vitejs/plugin-react-swc": "^3.3.2",
     "cssnano": "^6.0.1",
     "eslint": "^8.45.0",

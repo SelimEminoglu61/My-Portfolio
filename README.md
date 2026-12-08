@@ -1,64 +1,47 @@
-# 🚀 Personal Portfolio Website
+# Selim Eminoğlu · Portfolio V3
 
-Modern, responsive ve kullanıcı odaklı bir kişisel portfolyo sitesi. React ile geliştirilmiş olup, performans ve kullanıcı deneyimi ön planda tutulmuştur.
+Frontend geliştirici olarak projelerimi, deneyimimi ve yaratıcı çalışmalarımı paylaştığım kişisel web sitesi. Portföyün ana projesi, korumalı rotalar, akış API entegrasyonu ve beğeni etkileşimleri üzerinde çalıştığım **NetMate**.
 
-🔗 **Live Demo:** [https://selim-eminoglu-portfolio.vercel.app/](https://selim-eminoglu-portfolio.vercel.app/)
+[Canlı portföy](https://selim-eminoglu-portfolio.vercel.app/) · [NetMate kaynak kodu](https://github.com/SelimEminoglu61/NetMate/tree/selim) · [LinkedIn](https://www.linkedin.com/in/selim-eminoglu/)
 
----
+## Sayfalar
 
-## 📸 Preview
+| Sayfa | İçerik |
+| --- | --- |
+| [Ana sayfa](https://selim-eminoglu-portfolio.vercel.app/) | Yazım animasyonlu giriş, öne çıkan NetMate kartı, sıralanabilir GitHub proje listesi, Thunderman fragmanı ve kitap isteği |
+| [Hakkımda](https://selim-eminoglu-portfolio.vercel.app/about) | Mekatronikten frontend geliştirmeye geçişim, eğitim, beceriler ve Türkçe CV |
+| [Deneyim](https://selim-eminoglu-portfolio.vercel.app/experience) | Frontend bootcamp ve üç staj için kronolojik deneyim kartları |
+| [İletişim](https://selim-eminoglu-portfolio.vercel.app/contact) | Gmail adresi onaylı mesaj formu ve profesyonel bağlantılar |
 
-* Ana Sayfa
-  ![Ana Sayfa](./screenshots/ana-ekran.png)
-* Mobil Görünüm
----
-  ![Mobil](./screenshots/mobil.png)
-* Projeler Bölümü
-  ![Projeler](./screenshots/projeler.png)
+## Portfolio V3
 
----
+- **NetMate** ana projem olarak sabit bir kartta gösteriliyor. Açık GitHub depoları yıldız, fork ve açık issue bilgileriyle listeleniyor. GitHub’a erişim kesildiğinde proje listesi yeniden deneme sunuyor ve NetMate kartı görünür kalıyor.
+- **Hakkımda ve Deneyim** sayfaları ortak profil stillerini kullanıyor. CV her iki sayfadan PDF olarak açılıyor.
+- **Thunderman** fragmanı ziyaretçi oynatmayı seçtiğinde Google Drive’dan yükleniyor. Kitap talebi bana e-posta olarak geliyor. Kitabı okura kendim gönderiyorum.
+- **İletişim** formunda ad, soyad, Gmail adresi ve en fazla 1.500 karakterlik mesaj doğrulanıyor. Mesaj, ziyaretçi kendi gelen kutusundaki bağlantıyı kullanarak onay verdikten sonra bana iletiliyor.
+- **Gezinme** aktif sayfayı işaretliyor. Mobil menü klavyeyle kullanılabiliyor. Footer, sosyal ve profesyonel bağlantıları ekran genişliğine göre yerleştiriyor.
 
-## 🎯 Purpose
+## Mimari
 
-Bu proje, kişisel bilgilerimi, projelerimi ve yeteneklerimi modern bir arayüzle sunmak amacıyla geliştirilmiştir. Aynı zamanda frontend geliştirme becerilerimi sergileyen bir portfolyo projesidir.
+| Bileşen | Sorumluluk |
+| --- | --- |
+| [`my-portfolio/src`](my-portfolio/src) | React, React Router, Vite ve CSS ile arayüz. Formik ve Yup ile iletişim formu |
+| [`my-portfolio/api`](my-portfolio/api) | Vercel fonksiyonları. `POST /api/contact-message` doğrulama ve mesaj gönderimini, `POST /api/thunderman-request` kitap isteklerini işliyor |
+| [`my-portfolio/server`](my-portfolio/server) | Nodemailer ile Gmail SMTP ve Upstash Redis bağlantısı |
+| [`backend`](backend) | Render üzerinde Node.js, Express ve Octokit. `GET /api/myprojects` açık GitHub depolarını beş dakika önbelleğe alıyor. `GET /api/contact` footer için yapılandırılmış WhatsApp numarasını döndürüyor |
+| [`my-portfolio/public`](my-portfolio/public) | CV, portre, proje görselleri ve Thunderman fragman kapağı |
 
----
+### İletişim mesajının akışı
 
-## ⚙️ Tech Stack
+1. Form gönderildiğinde sunucu alanları doğrular ve mesajı Redis’te en fazla 15 dakika bekletir. Gmail SMTP, ziyaretçiye tek kullanımlık bir bağlantı gönderir.
+2. Ziyaretçi bağlantıyı açıp sitede onay verir. Sunucu bekleyen kaydı tek işlemde alıp siler. Bağlantı ikinci kez kullanıldığında yeni mesaj gönderilmez.
+3. Mesaj portföy sahibine iletilir. E-postanın yanıt adresi ziyaretçinin doğruladığı Gmail adresidir. Doğrulama e-postası istekleri Gmail posta kutusu, istemci IP’si ve günlük toplam üzerinden sınırlandırılır.
 
-### Frontend
+## Yerel kurulum
 
-* React
-* Vite
-* CSS
-* Formik & Yup
-* React Scroll
-* Intersection Observer
+Node.js 22.12 veya daha yeni bir sürüm ve npm kullan. Depo kökünden iki terminal aç.
 
-### Backend
-
-* Node.js
-* Express
-* Nodemailer
-* Dotenv
-* Cors
-
----
-
-## ✨ Features
-
-* 📩 İletişim formu (email gönderimi)
-* 🎨 Animasyon destekli modern UI
-* 📱 Responsive tasarım
-* ⚡ Lazy loading (Intersection Observer)
-* 🔔 Toast bildirim sistemi
-* 🧭 Smooth scroll navigasyon
-
----
-
-## 📦 Installation
-
-Depo kökünden iki terminal aç. İlk terminalde backend'i başlat:
+**Terminal 1 · Express**
 
 ```bash
 cd backend
@@ -66,7 +49,7 @@ npm ci
 npm start
 ```
 
-İkinci terminalde frontend'i başlat:
+**Terminal 2 · Vite**
 
 ```bash
 cd my-portfolio
@@ -74,68 +57,39 @@ npm ci
 npm run dev
 ```
 
-Geliştirme sırasında proje listesi varsayılan olarak `127.0.0.1:3000` adresindeki backend'i kullanır. Açık GitHub projelerini listelemek için `API_KEY` gerekmez.
+Site varsayılan olarak [localhost:5173](http://localhost:5173) adresinde açılır. Vite yerel proje listesi isteklerini `localhost:3000` üzerindeki Express servisine yönlendirir. Açık GitHub depolarını listelemek için GitHub token’ı gerekmez.
 
----
+### Ortam değişkenleri
 
-## 🔐 Environment Variables
+| Değişken | Nereye eklenir | Kullanım |
+| --- | --- | --- |
+| `EMAIL_USER`, `EMAIL_PASS` | Vercel projesi veya yerelde `my-portfolio/.env.local` | Gmail gönderen adresi ve uygulama parolası. İletişim ve kitap isteği e-postaları |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Vercel projesi veya yerelde `my-portfolio/.env.local` | İletişim doğrulaması için Upstash HTTPS adresi ve yazma yetkili token |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Vercel Marketplace entegrasyonu | Entegrasyonun otomatik oluşturduğu Redis değişkenleri. Proje iki değişken çiftinden birini kullanır |
+| `VITE_THUNDERMAN_DRIVE_URL` | İsteğe bağlı Vercel değişkeni veya `my-portfolio/.env.local` | Fragman değiştiğinde herkese açık Google Drive paylaşım bağlantısı |
+| `MY_NUMBER` | Render veya yerelde `backend/.env` | Footer’da herkese açık olacak ülke kodlu WhatsApp numarası |
 
-`.env` dosyası oluştur ve aşağıdaki bilgileri ekle:
+Yerel Vite yapılandırması, mevcut `backend/.env` dosyasında tanımlı SMTP ayarlarını da okuyabilir. Gerçek e-posta göndermeden geliştirmek için aşağıdaki testleri kullan. Gizli değerleri sunucu ortam değişkenlerinde sakla ve `VITE_` ön ekini yalnızca tarayıcıda yayımlanabilen değerler için kullan.
 
-```env
-EMAIL_USER=your_gmail_address
-EMAIL_PASS=your_gmail_app_password
-UPSTASH_REDIS_REST_URL=your_upstash_https_url
-UPSTASH_REDIS_REST_TOKEN=your_upstash_write_token
+## Testler
+
+`my-portfolio` klasöründe çalıştır.
+
+```bash
+npm run lint
+node --test test/contact-message.test.js
+npm run build
 ```
 
-Canlı site için değişkenleri `my-portfolio` dizinini yayımlayan Vercel projesinin Preview ve Production ortamlarına tanımla. Vercel Marketplace üzerinden Upstash Redis bağlandığında uygulama entegrasyonun tanımladığı `KV_REST_API_URL` ve `KV_REST_API_TOKEN` çiftini de okuyabilir. Yerel geliştirmede bu değerler `my-portfolio/.env.local` dosyasına yazılabilir. SMTP için mevcut `backend/.env` ayarları yerelde de okunur. Gizli değerlere `VITE_` ön eki ekleme.
+İletişim testleri örnek SMTP ve Redis yanıtlarıyla çalışır. Geçersiz alanlar, süresi dolmuş bağlantı, eşzamanlı onay, istek sınırı ve gönderim hataları denetlenir. Vite, üretim derlemesini `my-portfolio/dist` klasöründe oluşturur.
 
-İletişim formu geçerli biçimdeki `@gmail.com` adresine tek kullanımlık bir bağlantı gönderir. Mesaj, ziyaretçi bağlantıyı açıp sitede onayladığında Selim’e iletilir. Bekleyen mesaj Redis’te en fazla 15 dakika tutulur. Vercel Preview bağlantılarında doğru önizleme adresinin kullanılabilmesi için sistem değişkenleri `VERCEL_ENV` ve `VERCEL_URL` erişilebilir olmalı. Thunderman kitap isteği, aynı SMTP ayarlarını kendi `/api/thunderman-request` fonksiyonuyla kullanır.
+## Yayın
 
-İletişim akışını e-posta göndermeden test etmek için `my-portfolio` içinde `node --test test/contact-message.test.js` çalıştır.
+1. **Vercel** projesinin kök dizinini `my-portfolio`, çerçeveyi **Vite**, build komutunu `npm run build`, çıktı dizinini `dist` olarak ayarla. SMTP ve Redis değerlerini **Preview** ve **Production** ortamlarında tanımla. Önizleme e-postaları dağıtımın kendi adresini kullanır. Bunun için Vercel sistem değişkenleri `VERCEL_ENV` ve `VERCEL_URL` erişilebilir olmalı.
+2. **Render** servisini `backend` dizininden `npm ci` ile kur ve `npm start` ile başlat. WhatsApp bağlantısını göstermek için `MY_NUMBER` değerini tanımla. Express, Render’ın sağladığı `PORT` değerini kullanır.
+3. **Google Drive** fragman paylaşımını **Bağlantıya sahip herkes → Görüntüleyici** olarak ayarla.
+4. **Dağıtım kontrolü** için mobil menüyü, footer’ı, GitHub proje listesini, CV’yi ve fragmanı aç. Ayrı denemelerle Thunderman isteğini ve Gmail onaylı iletişim mesajını gönder. Alıcıya teslimi ve yanıt adresini kontrol et.
 
-Thunderman fragmanı, bileşendeki herkese açık Drive bağlantısından oynatılır. İleride başka bir video kullanılacaksa paylaşım bağlantısı yerelde `my-portfolio/.env.local` dosyasında, canlıda Vercel’de `VITE_THUNDERMAN_DRIVE_URL` olarak tanımlanabilir. Kapak `public/thunderman/fragman-kapagi.jpg` dosyasından yüklenir.
+## Lisans
 
----
-
-## 🚀 Deployment
-
-Proje Vercel üzerinde deploy edilmiştir.
-
----
-
-## 🧩 Updates
-
-### v2.0.0
-
-* Multi-page yapıya geçildi
-* UI/UX iyileştirmeleri yapıldı
-* Yeni bölümler eklendi (projeler, eğitim vb.)
-
-### v1.0.0
-
-* İlk sürüm yayınlandı
-* Temel portfolyo yapısı oluşturuldu
-
----
-
-## 🧠 What I Learned
-
-* React component yapısı
-* Form yönetimi (Formik & Yup)
-* API entegrasyonu
-* Responsive tasarım
-* UI/UX geliştirme
-
----
-
-## 👨‍💻 Developer
-
-**Selim Eminoğlu**
-
----
-
-## ⭐ Feedback
-
-Geri bildirimlere açığım. Projeyi beğendiysen ⭐ bırakmayı unutma 🙌
+[GPL-3.0](LICENSE)

@@ -11,11 +11,11 @@ function ContactPage() {
     <div className="background contact-page">
       <Header />
       <ContactSect />
-      <footer className="contact-page-footer">
+      <div className="contact-page-footer">
         <Suspense fallback={<div className="fallback">Loading...</div>}>
           <Footer />
         </Suspense>
-      </footer>
+      </div>
     </div>
   );
 }

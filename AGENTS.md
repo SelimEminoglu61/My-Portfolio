@@ -16,8 +16,8 @@ Selim Eminoğlu’nun kişisel yazılımcı portföyünü, güncel teknik yetkin
 - Özgün sayfa yapısını, Selim’in metinlerini ve görsellerini temel al. Düzeltmeleri yerinde uygula. Geniş tasarım ve içerik değişikliklerini Selim’in onayına sun.
 - Güvenlik, performans, erişilebilirlik ve sürdürülebilirliği tasarım, uygulama ve kod incelemesinde önceliklendir.
 - Çalışmayı aşamalara böl. Kapsam genişletmeden önce Selim’in onayını al.
-- Tamamlanan işleri, doğrulama sonuçlarını ve açık kararları [proje çalışma kaydına](docs/portfolio-v3-calisma-kaydi.md) işle. Önemli geliştirmeler için yapılan değişikliği, gerekçesini ve doğrulanmış sonucunu LinkedIn taslağında kullanılabilecek biçimde kaydet.
-- Her turun sonunda Selim’in yapması gereken işlemleri kısa bir liste olarak yaz. Yayın için açık kalan adımları güncel çalışma kaydında bir arada tut.
+- Yayımlanan özellikleri, doğrulama komutlarını ve dağıtım adımlarını [README](README.md) dosyasında güncel tut. Önemli geliştirmelerin gerekçesini ve doğrulanmış sonucunu Selim’le paylaş.
+- Her turun sonunda Selim’in yapması gereken işlemleri kısa bir liste olarak yaz.
 
 ## Ürün öncelikleri
 

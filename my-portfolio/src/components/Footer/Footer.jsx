@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
-
 import "./styleFooter.css";
-import "../../assets/css/style.css";
+
+const socialLinks = [
+  { label: "Instagram", url: "https://www.instagram.com/selimeminoglu/", icon: "instagram.webp" },
+  { label: "X (Twitter)", url: "https://x.com/SelimEminolu3", icon: "twitter.webp" },
+  { label: "Facebook", url: "https://www.facebook.com/selim.eminoglu.92?locale=tr_TR", icon: "facebook.webp" },
+];
+
+const professionalLinks = [
+  { label: "GitHub", url: "https://github.com/SelimEminoglu61", icon: "github_small.webp" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/selim-eminoglu/", icon: "linkedin_small.webp" },
+];
 
 function Footer() {
   const [myNumber, setMyNumber] = useState("");
@@ -19,7 +28,7 @@ function Footer() {
         const number = (await response.text()).trim().replace(/[+"\s-]/g, "");
         if (/^[1-9]\d{6,14}$/.test(number)) setMyNumber(number);
       } catch {
-        // Show the WhatsApp label until a valid configured number is available.
+        // Keep the other links available when the WhatsApp number cannot be loaded.
       }
     }
 
@@ -27,75 +36,40 @@ function Footer() {
     return () => request.abort();
   }, []);
 
+  const groups = [
+    { title: "Social Media", id: "footer-social-title", links: socialLinks },
+    {
+      title: "Professional",
+      id: "footer-professional-title",
+      links: myNumber
+        ? [...professionalLinks, { label: "WhatsApp", url: `https://wa.me/${myNumber}`, icon: "whatsapp_small.webp" }]
+        : professionalLinks,
+    },
+  ];
+
   return (
-    <div className="footerDiv">
-      <div className="container">
-        <div className="footerİnfoDiv">
-          <div className="infoSection">
-            <div className="socialMediaDiv">
-              <h3>Social Media</h3>
-              <ul>
-                <li>
-                  <img src="/icons/instagram.webp" alt="" loading="lazy" />
-                  <a
-                    href="https://www.instagram.com/selimeminoglu/"
-                    target="_blank" rel="noreferrer"
-                  >
-                    İnstagram
-                  </a>
-                </li>
-                <li>
-                  <img src="/icons/twitter.webp" alt="" loading="lazy" />
-                  <a href="https://x.com/SelimEminolu3" target="_blank" rel="noreferrer">
-                    Twitter
-                  </a>
-                </li>
-                <li>
-                  <img src="/icons/facebook.webp" alt="" loading="lazy" />
-                  <a
-                    href="https://www.facebook.com/selim.eminoglu.92?locale=tr_TR"
-                    target="_blank" rel="noreferrer"
-                  >
-                    Facebook
-                  </a>
-                </li>
+    <footer className="footerDiv">
+      <div className="footer-content">
+        <div className="footer-links">
+          {groups.map(({ title, id, links }) => (
+            <section aria-labelledby={id} key={id}>
+              <h3 id={id}>{title}</h3>
+              <ul role="list">
+                {links.map(({ label, url, icon }) => (
+                  <li key={label}>
+                    <img src={`/icons/${icon}`} alt="" width="20" height="20" loading="lazy" />
+                    <a href={url} target="_blank" rel="noreferrer">{label}</a>
+                  </li>
+                ))}
               </ul>
-            </div>
-            <div className="businessDiv">
-              <h3>Business</h3>
-              <ul>
-                <li>
-                  <img src="/icons/github_small.webp" alt="" loading="lazy" />
-                  <a href="https://github.com/SelimEminoglu61" target="_blank" rel="noreferrer">
-                    Github
-                  </a>
-                </li>
-                <li>
-                  <img src="/icons/linkedin_small.webp" alt="" loading="lazy" />
-                  <a
-                    href="https://www.linkedin.com/in/selim-eminoglu/"
-                    target="_blank" rel="noreferrer"
-                  >
-                    Linkedin
-                  </a>
-                </li>
-                <li>
-                  <img src="/icons/whatsapp_small.webp" alt="" loading="lazy" />
-                  {myNumber ? (
-                    <a href={`https://wa.me/${myNumber}`} target="_blank" rel="noreferrer">Whatsapp</a>
-                  ) : (
-                    <span>Whatsapp</span>
-                  )}
-                </li>
-              </ul>
-            </div>
-          </div>
-          <p className="madePersonText">
-            This page made by <span>Selim Eminoğlu</span>
-          </p>
+            </section>
+          ))}
         </div>
+        <p className="footer-credit">
+          Built by <strong>Selim Eminoğlu</strong>
+        </p>
       </div>
-    </div>
+    </footer>
   );
 }
 
